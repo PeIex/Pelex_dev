@@ -1,0 +1,4 @@
+Pelex frontend deployment check
+Date: 2026-12-09
+Purpose: harmless marker file to verify that the main branch is connected to Cloudflare Pages.
+No application code or configuration is changed.
