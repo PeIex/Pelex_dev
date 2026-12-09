@@ -1917,7 +1917,7 @@ main{min-height:0;height:100%;overflow:hidden}
 var WEBHOOK_URL = 'https://pelexn8n.onrender.com/webhook/c2ec155c-7985-4c79-90a3-73c7ae499854/chat';
 var PERSONAL_WEBHOOK_URL = 'https://pelexn8n.onrender.com/webhook/c9b40769-e309-45e7-951f-ab531c535635/chat';
 var BUSINESS_WEBHOOK_URL = 'PASTE_BUSINESS_CHAT_URL_HERE';
-var NETLIFY_FN_BASE=''; /* Use same-origin Netlify Functions so pelex.tech/www do not hit cross-origin CORS failures. */
+var NETLIFY_FN_BASE='https://unclepelexai.netlify.app'; /* Keep existing voice functions on the original Netlify deployment. */
 AGENT_URL = 'https://pelex-edge-shield.pelumiephraim9.workers.dev'; // the Cloudflare shield address (or the Render address). While it says PASTE_, public chat keeps using n8n
 var N8N_RETIRED = true; // n8n is switched off: every chat goes to the code backend, and a backend problem is shown instead of hidden
 // ======================
