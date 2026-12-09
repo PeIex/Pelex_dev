@@ -1,0 +1,3 @@
+Pelex Cloudflare deployment check
+
+This harmless file was added to main to verify that the GitHub-to-Cloudflare Pages deployment connection still responds after the GitHub username change.
