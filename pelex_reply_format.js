@@ -21,7 +21,9 @@
       '.px-reply-format code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}'+
       '.px-reply-format pre{display:block;max-width:100%;overflow:auto;text-align:left;white-space:pre;padding:12px;border:1px solid var(--line,#dfe4ee);border-radius:10px;background:var(--soft,#f5f7fb)}'+
       '.px-reply-format pre code{white-space:pre}'+
-      '.px-reply-format a{overflow-wrap:anywhere}'+
+      '.px-reply-format a{overflow-wrap:anywhere;cursor:pointer;text-decoration:underline;text-underline-offset:2px}'+
+      '.px-link-menu{position:fixed;z-index:2147483647;display:flex;gap:7px;padding:8px;background:var(--panel,#fff);color:var(--ink,#14213a);border:1px solid var(--line,#dfe4ee);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.18)}'+
+      '.px-link-menu[hidden]{display:none}.px-link-menu button{border:1px solid var(--line,#dfe4ee);border-radius:8px;background:var(--soft,#f5f7fb);color:inherit;padding:9px 12px;font:inherit;white-space:nowrap;cursor:pointer}'+
       '.px-link-viewer{position:fixed;inset:0;z-index:2147483000;background:rgba(5,12,24,.72);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}'+
       '.px-link-viewer-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;color:#14213a;flex-wrap:wrap}'+
       '.px-link-viewer-bar button{border:1px solid #d6deea;border-radius:8px;background:#f7f9fc;color:#14213a;padding:8px 11px;font:inherit}'+
@@ -52,12 +54,31 @@
   function installLinkViewer(){
     if(document.documentElement.dataset.pxLinkViewer==='1')return;
     document.documentElement.dataset.pxLinkViewer='1';
+    var menu=document.createElement('div');menu.className='px-link-menu';menu.hidden=true;menu.setAttribute('role','group');menu.setAttribute('aria-label','Link actions');
+    var open=document.createElement('button');open.type='button';open.textContent='Open link';
+    var copy=document.createElement('button');copy.type='button';copy.textContent='Copy link';
+    menu.append(open,copy);document.body.appendChild(menu);
+    var activeUrl='';
+    function hide(){menu.hidden=true;activeUrl=''}
+    open.onclick=function(){if(!activeUrl)return;var url=activeUrl;hide();var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()};
+    copy.onclick=function(){if(!activeUrl)return;var url=activeUrl;var done=function(){copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy link'},1400);hide()};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(function(){copyLinkFallback(url,done)});
+      else copyLinkFallback(url,done);
+    };
     document.addEventListener('click',function(e){
-      var a=e.target&&e.target.closest?e.target.closest('.px-reply-format a[href]'):null;if(!a)return;
-      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-      var url=safeUrl(a.href);if(!url)return;
-      e.preventDefault();openLinkViewer(url);
-    });
+      var a=e.target&&e.target.closest?e.target.closest('.px-reply-format a[href]'):null;
+      if(a){if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var url=safeUrl(a.href);if(!url)return;e.preventDefault();e.stopPropagation();activeUrl=url;menu.hidden=false;
+        var r=a.getBoundingClientRect(),w=menu.offsetWidth||190,h=menu.offsetHeight||48;
+        var left=Math.max(8,Math.min(window.innerWidth-w-8,r.left));var top=r.bottom+h+12<window.innerHeight?r.bottom+6:Math.max(8,r.top-h-6);
+        menu.style.left=left+'px';menu.style.top=top+'px';return}
+      if(!menu.contains(e.target))hide();
+    },true);
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+    window.addEventListener('scroll',hide,true);window.addEventListener('resize',hide);
+  }
+  function copyLinkFallback(url,done){
+    var t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
+    try{if(document.execCommand('copy'))done();else copy.textContent='Copy unavailable'}catch(e){copy.textContent='Copy unavailable'}t.remove();
   }
   function safeUrl(value){
     try{var u=new URL(value,location.href);return /^(https?:)$/.test(u.protocol)?u.href:null}catch(e){return null}
