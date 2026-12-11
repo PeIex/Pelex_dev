@@ -61,9 +61,10 @@
     var activeUrl='';
     function hide(){menu.hidden=true;activeUrl=''}
     open.onclick=function(){if(!activeUrl)return;var url=activeUrl;hide();var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()};
+    function fallbackCopy(url,done){var t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{if(document.execCommand('copy'))done();else copy.textContent='Copy unavailable'}catch(e){copy.textContent='Copy unavailable'}t.remove()}
     copy.onclick=function(){if(!activeUrl)return;var url=activeUrl;var done=function(){copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy link'},1400);hide()};
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(function(){copyLinkFallback(url,done)});
-      else copyLinkFallback(url,done);
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(function(){fallbackCopy(url,done)});
+      else fallbackCopy(url,done);
     };
     document.addEventListener('click',function(e){
       var a=e.target&&e.target.closest?e.target.closest('.px-reply-format a[href]'):null;
@@ -75,10 +76,6 @@
     },true);
     document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
     window.addEventListener('scroll',hide,true);window.addEventListener('resize',hide);
-  }
-  function copyLinkFallback(url,done){
-    var t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();
-    try{if(document.execCommand('copy'))done();else copy.textContent='Copy unavailable'}catch(e){copy.textContent='Copy unavailable'}t.remove();
   }
   function safeUrl(value){
     try{var u=new URL(value,location.href);return /^(https?:)$/.test(u.protocol)?u.href:null}catch(e){return null}
