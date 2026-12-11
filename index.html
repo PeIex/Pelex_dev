@@ -1917,7 +1917,7 @@ main{min-height:0;height:100%;overflow:hidden}
 var WEBHOOK_URL = 'https://pelexn8n.onrender.com/webhook/c2ec155c-7985-4c79-90a3-73c7ae499854/chat';
 var PERSONAL_WEBHOOK_URL = 'https://pelexn8n.onrender.com/webhook/c9b40769-e309-45e7-951f-ab531c535635/chat';
 var BUSINESS_WEBHOOK_URL = 'PASTE_BUSINESS_CHAT_URL_HERE';
-var NETLIFY_FN_BASE='https://unclepelexai.netlify.app'; /* Keep existing voice functions on the original Netlify deployment. */
+var NETLIFY_FN_BASE=''; /* Voice runs through the Cloudflare Worker. */
 AGENT_URL = 'https://pelex-edge-shield.pelumiephraim9.workers.dev'; // the Cloudflare shield address (or the Render address). While it says PASTE_, public chat keeps using n8n
 var N8N_RETIRED = true; // n8n is switched off: every chat goes to the code backend, and a backend problem is shown instead of hidden
 // ======================
@@ -2125,10 +2125,12 @@ async function askPublicAgent(text,meta){
     var ee=new Error(err||'The agent could not reply.');ee.backend=true;throw ee}
   throw new Error('Could not confirm you are human. Please try again.')}
 async function sttCall(b64,mime){
-  if(AGENT_URL.indexOf('PASTE_')!==0){
-    try{var tok=await agentAuth(false,false);var r0=await fetch(AGENT_URL.replace(/\/+$/,'')+'/voice/stt',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({audio:b64,mime:mime,language:langCode()})});var j0=await r0.json().catch(function(){return{}});if(r0.ok)return j0;if(r0.status===401)__gt={tok:'',exp:0,p:null}}catch(e){}
-  }
-  return await post(NETLIFY_FN_BASE+'/.netlify/functions/transcribe',{audio:b64,mime:mime,language:langCode()})}
+  var tok=await agentAuth(false,false);
+  var r=await fetch(AGENT_URL.replace(/\\/+$/,'')+'/voice/stt',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({audio:b64,mime:mime,language:langCode()})});
+  var j=await r.json().catch(function(){return{}});
+  if(!r.ok)throw new Error(j.error||'Cloudflare voice transcription failed ('+r.status+').');
+  return j;
+}
 async function askAgent(text){
   var useAgent=AGENT_URL.indexOf('PASTE_')!==0;
   if(WEBHOOK_URL.indexOf('PASTE_')===0&&!useAgent){var ne=new Error('The chat backend is not connected yet.');ne.backend=true;throw ne}
@@ -2192,11 +2194,8 @@ function chunk(t){
   if(cur.trim())out.push(cur);return out}
 function voicePrefs(){var c=null;try{c=JSON.parse(localStorage.getItem('pelex_custom')||'null')}catch(e){}return{voice:(c&&c.voice)||'female',speed:(c&&c.speed)||'1'}}
 var voiceWarned=false;
-function voiceFail(e){if(voiceWarned)return;voiceWarned=true;var m=String((e&&e.message)||'');
-  var why=/404|not found/i.test(m)?'the voice function is not deployed on this site yet':/not configured/i.test(m)?'the ElevenLabs key is missing on the server':/quota|credit|401|402|429|unusual/i.test(m)?'ElevenLabs refused the request ('+m+')':(m||'no reply from the voice service');
-  try{add('ElevenLabs voice is not responding: '+why+'. Using your device\'s basic voice instead.','sys')}catch(x){}}
-var VOICE_ENGINE='elevenlabs'; // Prefer the configured ElevenLabs voice service; fall back to the device voice if unavailable.
-function fetchAudio(c){if(VOICE_ENGINE==='browser')return Promise.resolve(null);var vp=voicePrefs();return post(NETLIFY_FN_BASE+'/.netlify/functions/speak',{text:c,voice:vp.voice,speed:vp.speed,language:langCode()}).then(function(r){if(r&&r.audio)return 'data:audio/mpeg;base64,'+r.audio;voiceFail(new Error('the voice service sent back no audio'));return null}).catch(function(e){voiceFail(e);return null})}
+function voiceFail(e){if(voiceWarned)return;voiceWarned=true;var m=String((e&&e.message)||'');try{add('Cloudflare voice is not responding: '+(m||'no reply from the voice service')+'. Using your device voice as a temporary fallback.','sys')}catch(x){}}
+function fetchAudio(c){if(VOICE_ENGINE==='browser')return Promise.resolve(null);var vp=voicePrefs();return (async function(){var tok=await agentAuth(false,false);var r=await fetch(AGENT_URL.replace(/\\/+$/,'')+'/voice/tts',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({text:c,voice:vp.voice,speed:vp.speed,language:langCode()})});if(!r.ok){var j=await r.json().catch(function(){return{}});throw new Error(j.error||'Cloudflare voice request failed ('+r.status+').')}var blob=await r.blob();return await new Promise(function(resolve,reject){var fr=new FileReader();fr.onload=function(){resolve(String(fr.result))};fr.onerror=reject;fr.readAsDataURL(blob)})})().catch(function(e){voiceFail(e);return null})}
 function playUrl(u){return new Promise(function(res){
   curRes=res;
   player.onended=player.onerror=function(){player.onended=player.onerror=null;curRes=null;res(true)};
@@ -3797,20 +3796,20 @@ if('serviceWorker' in navigator){
   function vHue(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))%360;return h}
   function loadNamedVoices(){
     var box=document.getElementById('voiceCards');if(!box||box.dataset.loaded)return;box.dataset.loaded='1';
-    fetch(NETLIFY_FN_BASE+'/.netlify/functions/voices').then(function(r){return r.ok?r.json():null}).then(function(j){
-      if(!j||!j.voices||!j.voices.length)return;
-      j.voices.forEach(function(v){
-        if(!/^[A-Za-z0-9]{15,30}$/.test(v.id))return;
-        var o=document.createElement('option');o.value=v.id;o.textContent=v.name;vgenEl.appendChild(o);
-        var b=document.createElement('button');b.type='button';b.className='voiceCard';b.dataset.v=v.id;
-        var d=document.createElement('span');d.className='vcDot';var hh=vHue(v.id);
-        d.style.background='radial-gradient(circle at 35% 30%,hsl('+hh+',80%,85%),hsl('+hh+',70%,60%))';
-        var n=document.createElement('span');n.textContent=v.name;b.appendChild(d);b.appendChild(n);
-        if(v.hint){var h2=document.createElement('span');h2.className='muted';h2.style.fontSize='12px';h2.textContent=v.hint;b.appendChild(h2)}
-        b.addEventListener('click',function(){vgenEl.value=v.id;saveVoice();paintVoicePage();if(typeof speak==='function'){if(typeof unlockAudio==='function')unlockAudio();speak(SAMPLE_TXT)}});
-        box.appendChild(b)});
-      try{var sv=JSON.parse(localStorage.getItem('pelex_custom')||'null');if(sv&&sv.voice&&vgenEl.querySelector('option[value="'+sv.voice+'"]'))vgenEl.value=sv.voice}catch(e){}
-      paintVoicePage()}).catch(function(){})}
+    var presets=[{id:'female',name:'Luna',hint:'Cloudflare AI · Female'},{id:'male',name:'Zeus',hint:'Cloudflare AI · Male'}];
+    presets.forEach(function(v){
+      var o=document.createElement('option');o.value=v.id;o.textContent=v.name;vgenEl.appendChild(o);
+      var b=document.createElement('button');b.type='button';b.className='voiceCard';b.dataset.v=v.id;
+      var d=document.createElement('span');d.className='vcDot';var hh=vHue(v.id);
+      d.style.background='radial-gradient(circle at 35% 30%,hsl('+hh+',80%,85%),hsl('+hh+',70%,60%))';
+      var n=document.createElement('span');n.textContent=v.name;b.appendChild(d);b.appendChild(n);
+      var h2=document.createElement('span');h2.className='muted';h2.style.fontSize='12px';h2.textContent=v.hint;b.appendChild(h2);
+      b.addEventListener('click',function(){vgenEl.value=v.id;saveVoice();paintVoicePage();if(typeof speak==='function'){if(typeof unlockAudio==='function')unlockAudio();speak(SAMPLE_TXT)}});
+      box.appendChild(b)
+    });
+    try{var sv=JSON.parse(localStorage.getItem('pelex_custom')||'null');if(sv&&sv.voice&&vgenEl.querySelector('option[value="'+sv.voice+'"]'))vgenEl.value=sv.voice}catch(e){}
+    paintVoicePage()
+  }
   var VT=[['pvHandsFree','handsfree'],['pvBarge','barge']];
   function vtPrefs(){var o={};VT.forEach(function(p){var e=document.getElementById(p[0]);if(e)o[p[1]]=e.checked});return o}
   function loadVT(u){
