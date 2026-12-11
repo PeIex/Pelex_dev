@@ -1363,6 +1363,9 @@ main{min-height:0;height:100%;overflow:hidden}
 #chat>.msg:not(.sys){background:transparent!important;background-image:none!important;border:0!important;border-color:transparent!important;box-shadow:none!important;color:var(--ink)!important;border-radius:0!important;padding:8px 0!important}
 #chat>.msg.me:not(.sys){background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;border-radius:0!important;padding:8px 0!important}
 #chat>.msg.me .txtp{color:var(--ink)!important}
+#urlPreview{margin:0 8px 8px;padding:9px 12px;border:1px solid var(--line,#d8dee8);border-radius:12px;background:var(--surface,#f7f9fc);font-size:12px;overflow-wrap:anywhere}
+#urlPreview span{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+#urlPreview a{color:var(--btn,#1677d2);text-decoration:underline}
 </style>
 <link rel="stylesheet" href="/spotlight-workspace.css?v=1">
 <link rel="stylesheet" href="/business-agent-layout.css?v=4">
@@ -1469,6 +1472,7 @@ main{min-height:0;height:100%;overflow:hidden}
 <div class="attach" id="attach" hidden><div class="th" id="attachTh"></div><span class="nm" id="attachNm"></span><button class="x" id="attachX" type="button" aria-label="Remove attachment">×</button></div>
 <label class="ic" style="display:grid;place-items:center" aria-label="Attach an image or document">+<input id="file" type="file" accept="image/*,.pdf,.txt,.md,.csv,.tsv,.json,.xls,.xlsx,.docx" multiple hidden></label>
 <textarea id="in" rows="1" placeholder="Reply or hold to talk" aria-label="Message" aria-multiline="true"></textarea>
+<div id="urlPreview" class="url-preview" hidden></div>
 <button class="ic" id="mic" aria-label="Record a voice message"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 <button type="button" class="ic send" id="send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </div><button class="talk" id="talk">Talk live</button><button class="talk sec" id="muteBtn" hidden>Mute</button><button class="talk sec" id="stopSpeak">Stop reply</button></div>
@@ -1923,6 +1927,20 @@ var N8N_RETIRED = true; // n8n is switched off: every chat goes to the code back
 // ======================
 var $ = function(i){return document.getElementById(i)};
 var chat=$('chat'), input=$('in'), chip=$('chip');
+var urlPreview=$('urlPreview');
+function updateUrlPreview(){
+  if(!urlPreview)return;
+  var raw=String(input.value||'').trim(),match=raw.match(/https?:\/\/[^\s<>"']+/i);
+  if(!match){urlPreview.hidden=true;urlPreview.replaceChildren();return;}
+  var href=match[0].replace(/[),.;!?]+$/,'');
+  try{var u=new URL(href);if(!/^https?:$/.test(u.protocol))throw 0;
+    var a=document.createElement('a');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=u.href;
+    var label=document.createElement('span');label.textContent='Open link';
+    urlPreview.replaceChildren(label,a);urlPreview.hidden=false;
+  }catch(_){urlPreview.hidden=true;urlPreview.replaceChildren();}
+}
+input.addEventListener('input',updateUrlPreview);
+
 
 var sid; try{sid=localStorage.getItem('pelex_sid')}catch(e){}
 if(!sid){sid='s'+Math.random().toString(36).slice(2)+Date.now();try{localStorage.setItem('pelex_sid',sid)}catch(e){}}
