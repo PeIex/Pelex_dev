@@ -2193,7 +2193,7 @@ function chunk(t){
   parts.forEach(function(p){if(cur&&(cur+p).length>260){out.push(cur);cur=p}else cur+=p});
   if(cur.trim())out.push(cur);return out}
 function voicePrefs(){var c=null;try{c=JSON.parse(localStorage.getItem('pelex_custom')||'null')}catch(e){}return{voice:(c&&c.voice)||'female',speed:(c&&c.speed)||'1'}}
-var voiceWarned=false;
+var VOICE_ENGINE='cloudflare'; // Cloudflare Workers AI is the primary voice provider.\nvar voiceWarned=false;
 function voiceFail(e){if(voiceWarned)return;voiceWarned=true;var m=String((e&&e.message)||'');try{add('Cloudflare voice is not responding: '+(m||'no reply from the voice service')+'. Using your device voice as a temporary fallback.','sys')}catch(x){}}
 function fetchAudio(c){if(VOICE_ENGINE==='browser')return Promise.resolve(null);var vp=voicePrefs();return (async function(){var tok=await agentAuth(false,false);var r=await fetch(AGENT_URL.replace(/\\/+$/,'')+'/voice/tts',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({text:c,voice:vp.voice,speed:vp.speed,language:langCode()})});if(!r.ok){var j=await r.json().catch(function(){return{}});throw new Error(j.error||'Cloudflare voice request failed ('+r.status+').')}var blob=await r.blob();return await new Promise(function(resolve,reject){var fr=new FileReader();fr.onload=function(){resolve(String(fr.result))};fr.onerror=reject;fr.readAsDataURL(blob)})})().catch(function(e){voiceFail(e);return null})}
 function playUrl(u){return new Promise(function(res){
