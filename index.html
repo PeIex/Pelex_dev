@@ -2195,7 +2195,7 @@ var voiceWarned=false;
 function voiceFail(e){if(voiceWarned)return;voiceWarned=true;var m=String((e&&e.message)||'');
   var why=/404|not found/i.test(m)?'the voice function is not deployed on this site yet':/not configured/i.test(m)?'the ElevenLabs key is missing on the server':/quota|credit|401|402|429|unusual/i.test(m)?'ElevenLabs refused the request ('+m+')':(m||'no reply from the voice service');
   try{add('ElevenLabs voice is not responding: '+why+'. Using your device\'s basic voice instead.','sys')}catch(x){}}
-var VOICE_ENGINE='browser'; // 'browser' = free voice built into the phone or browser; 'elevenlabs' = the paid Netlify voice function
+var VOICE_ENGINE='elevenlabs'; // Prefer the configured ElevenLabs voice service; fall back to the device voice if unavailable.
 function fetchAudio(c){if(VOICE_ENGINE==='browser')return Promise.resolve(null);var vp=voicePrefs();return post(NETLIFY_FN_BASE+'/.netlify/functions/speak',{text:c,voice:vp.voice,speed:vp.speed,language:langCode()}).then(function(r){if(r&&r.audio)return 'data:audio/mpeg;base64,'+r.audio;voiceFail(new Error('the voice service sent back no audio'));return null}).catch(function(e){voiceFail(e);return null})}
 function playUrl(u){return new Promise(function(res){
   curRes=res;
@@ -2359,6 +2359,7 @@ async function handleAudio(blob,mime){
     if(!r.text){if(!live)add('I could not make out that recording. Try again.','sys');busy=false;if(live&&vpref('handsfree',true))listen();else releaseSoon();return}
     if(live&&r.text.split(/\s+/).length<=8&&/\b(talk (to you )?later|goodbye|bye bye|bye|end (the )?call|stop listening)\b/i.test(r.text)){
       add(r.text,'me');add('Talk later! I am here whenever you need me.');busy=false;setLive(false);return}
+    if(!live){input.value=(input.value?input.value+' ':'')+r.text;input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));busy=false;add('Transcription added to your message. Review it and tap Send when ready.','sys');return}
     var reply=await turn(r.text);busy=false;
     if(reply&&live){await speak(reply)}
   }catch(e){if(note&&note.remove)note.remove();add('Voice transcription failed: '+((e&&e.message)||'The speech service did not return a transcript. Please try again.'),'sys')}
@@ -7118,6 +7119,6 @@ var barwrap=document.querySelector('#v-chat .barwrap');if(barwrap&&!document.get
 <script src="business-analysis-period-fix.js?v=1"></script>
 <script src="/pelex_ui_corrections.js?v=1"></script>
 <script src="/pelex_business_date_sync.js?v=1"></script>
-<script src="/pelex_reply_format.js?v=3"></script>
+<script src="/pelex_reply_format.js?v=4"></script>
 </body>
 </html>
