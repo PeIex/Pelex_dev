@@ -22,12 +22,42 @@
       '.px-reply-format pre{display:block;max-width:100%;overflow:auto;text-align:left;white-space:pre;padding:12px;border:1px solid var(--line,#dfe4ee);border-radius:10px;background:var(--soft,#f5f7fb)}'+
       '.px-reply-format pre code{white-space:pre}'+
       '.px-reply-format a{overflow-wrap:anywhere}'+
+      '.px-link-viewer{position:fixed;inset:0;z-index:2147483000;background:rgba(5,12,24,.72);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}'+
+      '.px-link-viewer-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#fff;color:#14213a;flex-wrap:wrap}'+
+      '.px-link-viewer-bar button{border:1px solid #d6deea;border-radius:8px;background:#f7f9fc;color:#14213a;padding:8px 11px;font:inherit}'+
+      '.px-link-viewer-title{flex:1;min-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}'+
+      '.px-link-viewer-frame{flex:1;width:100%;border:0;background:#fff}'+
       '.px-reply-format img{max-width:100%;height:auto}'+
       '.px-reply-format table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;text-align:left}'+
       '.px-reply-format th,.px-reply-format td{padding:7px 9px;border:1px solid var(--line,#dfe4ee);text-align:left;vertical-align:top}'+
       '.px-reply-format hr{border:0;border-top:1px solid var(--line,#dfe4ee);margin:12px 0}'+
       '.msg:not(.me) .px-reply-format,.bm:not(.me) .px-reply-format{text-align:left!important}';
     document.head.appendChild(s);
+  }
+  function openLinkViewer(url){
+    if(document.querySelector('.px-link-viewer'))return;
+    var shell=document.createElement('section');shell.className='px-link-viewer';shell.setAttribute('role','dialog');shell.setAttribute('aria-modal','true');shell.setAttribute('aria-label','Webpage viewer');
+    var bar=document.createElement('div');bar.className='px-link-viewer-bar';
+    var close=document.createElement('button');close.type='button';close.textContent='Close';close.setAttribute('aria-label','Close webpage');
+    var title=document.createElement('span');title.className='px-link-viewer-title';title.textContent=url;
+    var copy=document.createElement('button');copy.type='button';copy.textContent='Copy link';
+    var external=document.createElement('button');external.type='button';external.textContent='Open in browser';
+    var frame=document.createElement('iframe');frame.className='px-link-viewer-frame';frame.src=url;frame.title='Webpage preview';frame.referrerPolicy='no-referrer';frame.setAttribute('sandbox','allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox');
+    close.onclick=function(){shell.remove()};
+    copy.onclick=function(){var done=function(){copy.textContent='Copied';setTimeout(function(){copy.textContent='Copy link'},1600)};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done).catch(function(){copy.textContent='Copy unavailable'});else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){copy.textContent='Copy unavailable'}t.remove()}};
+    external.onclick=function(){var a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';document.body.appendChild(a);a.click();a.remove()};
+    bar.append(close,title,copy,external);shell.append(bar,frame);document.body.appendChild(shell);
+    var esc=function(e){if(e.key==='Escape'){shell.remove();document.removeEventListener('keydown',esc)}};document.addEventListener('keydown',esc);
+  }
+  function installLinkViewer(){
+    if(document.documentElement.dataset.pxLinkViewer==='1')return;
+    document.documentElement.dataset.pxLinkViewer='1';
+    document.addEventListener('click',function(e){
+      var a=e.target&&e.target.closest?e.target.closest('.px-reply-format a[href]'):null;if(!a)return;
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      var url=safeUrl(a.href);if(!url)return;
+      e.preventDefault();openLinkViewer(url);
+    });
   }
   function safeUrl(value){
     try{var u=new URL(value,location.href);return /^(https?:)$/.test(u.protocol)?u.href:null}catch(e){return null}
@@ -101,6 +131,7 @@
     return root;
   }
   css();
+  installLinkViewer();
   window.mdRender=render;
   window.pxReplyFormat={render:render,scan:function(){return true}};
 })();
