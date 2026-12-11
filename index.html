@@ -2100,7 +2100,7 @@ async function agentAuth(force,skipUser){
     __gt.tok=j.token;__gt.exp=Date.now()+(j.expiresIn||1800000);return j.token}finally{__gt.p=null}})();
   return __gt.p
 }
-function stepWait(el){window.__lastSteps=[];window.__stepsDone=false;window.__stepCb=function(l){try{window.__lastSteps.push(l);var sp=el.querySelector('span')||el,h=document.createElement('div'),n=window.__lastSteps.length;h.className='act';window.__lastSteps.forEach(function(x,i){var r=document.createElement('div');r.className='actrow'+(i===n-1?' now':'');r.textContent=(i===n-1?'\u2022 ':'\u2713 ')+x;h.appendChild(r)});sp.innerHTML='';sp.appendChild(h)}catch(e){}}}
+function stepWait(el){window.__lastSteps=['Request sent'];window.__stepsDone=false;function paint(){try{var sp=el.querySelector('span')||el,h=document.createElement('div');h.className='act';window.__lastSteps.forEach(function(x,i){var r=document.createElement('div');r.className='actrow'+(i===window.__lastSteps.length-1?' now':'');r.textContent=(i===window.__lastSteps.length-1?'\u2022 ':'\u2713 ')+x;h.appendChild(r)});sp.replaceChildren(h)}catch(e){}}window.__stepCb=function(l){try{if(l&&window.__lastSteps[window.__lastSteps.length-1]!==l)window.__lastSteps.push(l);paint()}catch(e){}};paint()}
 async function askPublicAgent(text,meta){
   var base=AGENT_URL.replace(/\/+$/,'');
   for(var attempt=0;attempt<2;attempt++){
@@ -2264,7 +2264,7 @@ async function turn(text,shown,img,el){
         else{input.value=text;throw new Error('I could not safely save your message, so I did not send it to the agent. Your text is back in the message box. Please retry.')}
       }
     }
-    var reply=await askAgentRetry(text);wait.remove();
+    var reply=await askAgentRetry(text);if(window.__lastSteps&&window.__lastSteps[window.__lastSteps.length-1]!=='Response received')window.__lastSteps.push('Response received');wait.remove();
     if(historyContext){
       var assistantSaved=await queueHistorySave('assistant',reply,_ct,historyContext,newMessageId());
       if(!assistantSaved.ok)add(assistantSaved.queued?'The reply is safely queued on this device and will sync when the connection is restored.':'The reply could not be saved to chat history. Please keep this page open and retry.','sys');
@@ -7118,6 +7118,6 @@ var barwrap=document.querySelector('#v-chat .barwrap');if(barwrap&&!document.get
 <script src="business-analysis-period-fix.js?v=1"></script>
 <script src="/pelex_ui_corrections.js?v=1"></script>
 <script src="/pelex_business_date_sync.js?v=1"></script>
-<script src="/pelex_reply_format.js?v=2"></script>
+<script src="/pelex_reply_format.js?v=3"></script>
 </body>
 </html>
