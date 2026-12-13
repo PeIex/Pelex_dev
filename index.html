@@ -1865,7 +1865,8 @@ main{min-height:0;height:100%;overflow:hidden}
 <div class="row"><span>Privacy policy</span><a class="btn alt" href="/privacy.html" target="_blank" rel="noopener" style="text-decoration:none">Read</a></div>
 <div class="row"><span>Terms of service</span><a class="btn alt" href="/terms.html" target="_blank" rel="noopener" style="text-decoration:none">Read</a></div>
 <div class="row"><span>Save chat history</span><input type="checkbox" id="pvHist" checked aria-label="Save chat history"></div>
-<div class="row"><span>Use my chats to personalise replies</span><input type="checkbox" id="pvPers" checked aria-label="Personalise replies"></div>\n<div class="row"><label for="keepDefault">Default chat retention for new chats</label><select id="keepDefault"><option value="temporary">Temporary · 7 days</option><option value="standard">Standard · 30 days</option><option value="medium">Medium-long · 3 months</option><option value="long">Long-term · 6 months</option><option value="extended">Extended · 1 year</option><option value="keep">Until I delete it</option></select></div>
+<div class="row"><span>Use my chats to personalise replies</span><input type="checkbox" id="pvPers" checked aria-label="Personalise replies"></div>
+<div class="row"><label for="keepDefault">Default chat retention for new chats</label><select id="keepDefault"><option value="temporary">Temporary · 7 days</option><option value="standard">Standard · 30 days</option><option value="medium">Medium-long · 3 months</option><option value="long">Long-term · 6 months</option><option value="extended">Extended · 1 year</option><option value="keep">Until I delete it</option></select></div>
 <div class="row"><span>Download my data</span><button class="btn alt" id="pvDl">Download</button></div>
 <div class="row"><span>Delete all chats</span><button class="btn alt" id="pvDelChats">Delete</button></div>
 <div class="row"><span>Delete my account</span><button class="btn alt" id="pvDelAcct">Delete</button></div>
@@ -7054,7 +7055,10 @@ body::before{display:none!important;content:none!important}
 .msgactions button.msg-action-icon{width:34px;height:34px;min-width:34px;min-height:34px;padding:6px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--muted);display:inline-grid;place-items:center;font-size:17px;line-height:1}
 .msgactions button.msg-action-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .msgactions button.msg-action-icon:hover{background:var(--soft)!important;color:var(--ink)}.msgactions button.msg-action-icon[aria-pressed="true"]{background:var(--soft)!important;color:var(--btn)}.msgactions button.msg-action-icon:disabled{opacity:.45;cursor:wait}
-#pelexNewChatGrip{display:block;width:100%;height:12px;margin:0;padding:0;border:0;background:transparent;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative;z-index:4;color:transparent;font-size:0;outline:0}\n#pelexNewChatGrip::before{display:none!important;content:none!important}\n\n/* Preview polish: clearer, larger sidebar utility controls. */
+#pelexNewChatGrip{display:block;width:100%;height:12px;margin:0;padding:0;border:0;background:transparent;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative;z-index:4;color:transparent;font-size:0;outline:0}
+#pelexNewChatGrip::before{display:none!important;content:none!important}
+
+/* Preview polish: clearer, larger sidebar utility controls. */
 #sbSettingsBtn,#sbAccountBtn{
   width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
   flex:0 0 52px;justify-content:center!important;align-items:center!important;padding:0!important;
