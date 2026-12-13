@@ -1,0 +1,4 @@
+Preview deployment trigger
+Branch: preview-live
+Purpose: trigger a fresh Cloudflare preview build without changing application files.
+Production branch main is untouched.
