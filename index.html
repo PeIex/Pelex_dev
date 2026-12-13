@@ -1454,7 +1454,7 @@ main{min-height:0;height:100%;overflow:hidden}
 </div></div>
 <div class="scrim" id="scrim"></div>
 <main>
-<div class="top"><button class="iconbtn" id="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M5 6h8M9 12h11M4 18h12"/></svg></button><span style="display:flex;align-items:center;gap:6px"><svg viewBox="0 0 40 40" width="22" height="22" class="hdrmark" aria-hidden="true"><polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="none" stroke="#0b1b4a" stroke-width="1.6"/><circle cx="20" cy="3" r="2" fill="#5ec3e6"/><circle cx="20" cy="37" r="2" fill="#5ec3e6"/><circle cx="35" cy="11.5" r="2" fill="var(--btn)"/><circle cx="35" cy="28.5" r="2" fill="var(--btn)"/><circle cx="5" cy="11.5" r="2" fill="var(--btn)"/><circle cx="5" cy="28.5" r="2" fill="var(--btn)"/><rect x="11" y="11" width="18" height="18" rx="5" fill="var(--btn)"/><text x="20" y="25" text-anchor="middle" font-size="13" font-weight="800" font-family="Segoe UI,system-ui,Arial,sans-serif" fill="var(--btnink)">P</text></svg><strong>Pelex</strong></span><span style="margin-left:auto;display:flex;align-items:center;gap:6px"><button class="iconbtn" id="ignBtn" aria-label="Ignitor private chat" title="Ignitor: private chat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-2 7h6l-8 11 2-8H5z"/></svg></button><button class="iconbtn" id="keepBtn" aria-label="How long to keep this chat" title="How long to keep this chat" hidden style="display:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></button></span></div>
+<div class="top"><button class="iconbtn" id="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M5 6h8M9 12h11M4 18h12"/></svg></button><span style="display:flex;align-items:center;gap:6px"><svg viewBox="0 0 40 40" width="22" height="22" class="hdrmark" aria-hidden="true"><polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" fill="none" stroke="#0b1b4a" stroke-width="1.6"/><circle cx="20" cy="3" r="2" fill="#5ec3e6"/><circle cx="20" cy="37" r="2" fill="#5ec3e6"/><circle cx="35" cy="11.5" r="2" fill="var(--btn)"/><circle cx="35" cy="28.5" r="2" fill="var(--btn)"/><circle cx="5" cy="11.5" r="2" fill="var(--btn)"/><circle cx="5" cy="28.5" r="2" fill="var(--btn)"/><rect x="11" y="11" width="18" height="18" rx="5" fill="var(--btn)"/><text x="20" y="25" text-anchor="middle" font-size="13" font-weight="800" font-family="Segoe UI,system-ui,Arial,sans-serif" fill="var(--btnink)">P</text></svg><strong>Pelex</strong></span><span style="margin-left:auto;display:flex;align-items:center;gap:6px"><button class="iconbtn" id="ignBtn" aria-label="Ignitor private chat" title="Ignitor: private chat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-2 7h6l-8 11 2-8H5z"/></svg></button></span></div>
 
 <section class="view chat" id="v-chat"><div id="ignBar" hidden><span><b>Ignitor is on.</b> This chat is private. Nothing is saved and it is wiped when you close it.</span><button type="button" id="ignOff">Close Ignitor</button></div>
 <div id="chat" aria-live="polite">
@@ -1865,7 +1865,7 @@ main{min-height:0;height:100%;overflow:hidden}
 <div class="row"><span>Privacy policy</span><a class="btn alt" href="/privacy.html" target="_blank" rel="noopener" style="text-decoration:none">Read</a></div>
 <div class="row"><span>Terms of service</span><a class="btn alt" href="/terms.html" target="_blank" rel="noopener" style="text-decoration:none">Read</a></div>
 <div class="row"><span>Save chat history</span><input type="checkbox" id="pvHist" checked aria-label="Save chat history"></div>
-<div class="row"><span>Use my chats to personalise replies</span><input type="checkbox" id="pvPers" checked aria-label="Personalise replies"></div>
+<div class="row"><span>Use my chats to personalise replies</span><input type="checkbox" id="pvPers" checked aria-label="Personalise replies"></div>\n<div class="row"><label for="keepDefault">Default chat retention for new chats</label><select id="keepDefault"><option value="temporary">Temporary · 7 days</option><option value="standard">Standard · 30 days</option><option value="medium">Medium-long · 3 months</option><option value="long">Long-term · 6 months</option><option value="extended">Extended · 1 year</option><option value="keep">Until I delete it</option></select></div>
 <div class="row"><span>Download my data</span><button class="btn alt" id="pvDl">Download</button></div>
 <div class="row"><span>Delete all chats</span><button class="btn alt" id="pvDelChats">Delete</button></div>
 <div class="row"><span>Delete my account</span><button class="btn alt" id="pvDelAcct">Delete</button></div>
@@ -1973,7 +1973,7 @@ function add(t,cls,img,retryFn){
         pre.appendChild(bar);textNode.appendChild(pre)}
     });
   }else{if(!cls&&window.mdRender)textNode.appendChild(window.mdRender(displayT));else textNode.textContent=displayT}
-  if(!cls&&window.__lastSteps&&window.__lastSteps.length&&!window.__stepsDone){window.__stepsDone=true;var dt=document.createElement('details');dt.className='actlog';var sm=document.createElement('summary'),sn=window.__lastSteps.length;sm.textContent='Activity \u00b7 '+sn+(sn===1?' step':' steps');dt.appendChild(sm);window.__lastSteps.forEach(function(x){var r=document.createElement('div');r.textContent='\u2713 '+x;dt.appendChild(r)});d.appendChild(dt)}
+  if(!cls&&window.__lastSteps&&window.__lastSteps.length&&!window.__stepsDone){window.__stepsDone=true;var dt=document.createElement('details');dt.className='actlog';var sm=document.createElement('summary'),sn=window.__lastSteps.length;sm.textContent=(window.__taskTitle||'Task progress')+' \u00b7 '+sn+(sn===1?' step':' steps');dt.appendChild(sm);window.__lastSteps.forEach(function(x){var r=document.createElement('div');r.textContent='\u2713 '+x;dt.appendChild(r)});d.appendChild(dt)}
   d.appendChild(textNode);
   if(cls==='me'&&img){d.classList.add('imgme');textNode.classList.add('me-pill')}
   if(!cls&&typeof t==='string'){
@@ -2100,7 +2100,7 @@ async function agentAuth(force,skipUser){
     __gt.tok=j.token;__gt.exp=Date.now()+(j.expiresIn||1800000);return j.token}finally{__gt.p=null}})();
   return __gt.p
 }
-function stepWait(el){window.__lastSteps=['Request sent'];window.__stepsDone=false;function paint(){try{var sp=el.querySelector('span')||el,h=document.createElement('div');h.className='act';window.__lastSteps.forEach(function(x,i){var r=document.createElement('div');r.className='actrow'+(i===window.__lastSteps.length-1?' now':'');r.textContent=(i===window.__lastSteps.length-1?'\u2022 ':'\u2713 ')+x;h.appendChild(r)});sp.replaceChildren(h)}catch(e){}}window.__stepCb=function(l){try{if(l&&window.__lastSteps[window.__lastSteps.length-1]!==l)window.__lastSteps.push(l);paint()}catch(e){}};paint()}
+function taskLabel(text){var q=String(text||'').toLowerCase();if(/\\b(search|look up|find information|latest news|research|browse)\\b/.test(q))return 'Web search';if(/\\b(image|photo|picture|visual)\\b/.test(q))return 'Image search';if(/\\b(upload|document|pdf|spreadsheet|file|attachment)\\b/.test(q))return 'File analysis';if(/\\b(code|debug|program|script|website|app)\\b/.test(q))return 'Code and development';if(/\\b(email|gmail|inbox|message draft)\\b/.test(q))return 'Email task';return 'Working on your request'}\nfunction stepWait(el,label){window.__taskTitle=label||'Working on your request';window.__lastSteps=['Request sent'];window.__stepsDone=false;function paint(){try{var sp=el.querySelector('span')||el,h=document.createElement('div');h.className='act';window.__lastSteps.forEach(function(x,i){var r=document.createElement('div');r.className='actrow'+(i===window.__lastSteps.length-1?' now':'');r.textContent=(i===window.__lastSteps.length-1?'\u2022 ':'\u2713 ')+x;h.appendChild(r)});sp.replaceChildren(h)}catch(e){}}window.__stepCb=function(l){try{if(l&&window.__lastSteps[window.__lastSteps.length-1]!==l)window.__lastSteps.push(l);paint()}catch(e){}};paint()}
 async function askPublicAgent(text,meta){
   var base=AGENT_URL.replace(/\/+$/,'');
   for(var attempt=0;attempt<2;attempt++){
@@ -2248,7 +2248,7 @@ var pendingDoc=null;
 async function turn(text,shown,img,el){
   var userNode;
   if(el){el.classList.remove('live');el.textContent=shown||text;userNode=el}else userNode=add(shown||text,'me',img);
-  var wait=add('Thinking...','sys');stepWait(wait);
+  var wait=add('Thinking...','sys');stepWait(wait,taskLabel(text));
   var _ct=shown||text,historyContext=null,userMessageId=newMessageId();
   try{
     await authReadyPromise;
@@ -2271,7 +2271,7 @@ async function turn(text,shown,img,el){
     }
     var node;
     var retryFn=function(){
-      var w2=add('Thinking...','sys');stepWait(w2);
+      var w2=add('Thinking...','sys');stepWait(w2,taskLabel(text));
       return askAgentRetry(text).then(function(r2){w2.remove();node.remove();node=add(r2,null,null,retryFn)})
         .catch(function(e2){w2.remove();return showErr(e2)});
     };
@@ -2452,7 +2452,7 @@ async function sendImage(){
   var imageLabel=(datas.length>1?'[Images x'+datas.length+'] ':'[Image] ')+(typed||q);
   var userNode=add(q,'me',datas),waitNode=add('Looking at the image...','sys'),completed=false;
   var historyContext=null,userMessageId=newMessageId();
-  stepWait(waitNode);input.value='';
+  stepWait(waitNode,'Image analysis');input.value='';
   try{
     await authReadyPromise;
     if(dbOk()&&window.histOn()){
@@ -3441,7 +3441,7 @@ window.__ign=false;var ignSid='';
 var _sid=agentSid;agentSid=function(){return window.__ign?ignSid:_sid()};
 var _meta=agentMeta;agentMeta=function(){var m=_meta();if(window.__ign){m.private=true;delete m.lastChat}return m};
 function wipe(){var id=ignSid;if(id&&dbOk())try{sb.rpc('ignitor_wipe',{p_session:id}).then(function(){},function(){})}catch(e){}}
-function ignOn(){ignSid='ign-'+(curUser?curUser.id:'guest')+'-'+Math.random().toString(36).slice(2)+Date.now().toString(36);window.__ign=true;newChat();$('ignBar').hidden=false;$('ignBtn').classList.add('on');$('keepBtn').hidden=true;$('keepAsk').hidden=true}
+function ignOn(){ignSid='ign-'+(curUser?curUser.id:'guest')+'-'+Math.random().toString(36).slice(2)+Date.now().toString(36);window.__ign=true;newChat();$('ignBar').hidden=false;$('ignBtn').classList.add('on');}
 function ignOff(){wipe();window.__ign=false;ignSid='';$('ignBar').hidden=true;$('ignBtn').classList.remove('on');newChat()}
 $('ignBtn').onclick=function(){window.__ign?ignOff():ignOn()};$('ignOff').onclick=ignOff;
 /* Developer-shortcut deterrent: switch to the existing private Ignitor view.
@@ -3456,22 +3456,42 @@ document.addEventListener('keydown',function(e){
   if(privateButton&&!window.__ign)privateButton.click();
 },true);
 window.addEventListener('pagehide',function(){if(window.__ign)wipe()});
-// ---------- How long to keep a chat ----------
-var ask=document.createElement('div');ask.id='keepAsk';ask.hidden=true;ask.innerHTML='<span>How long should Pelex keep this chat?</span><button type="button" class="btn" id="kaStd">Standard, 30 days</button><button type="button" class="btn alt" id="kaPick">Choose</button><button type="button" class="btn alt" id="kaNo">Not now</button>';document.body.appendChild(ask);
-async function setKeep(key){if(!dbOk()||!curUser)return false;var map={temporary:'temporary',standard:'standard',medium:'medium_long',long:'long_term',extended:'extended',keep:'keep_until_deleted'},stored=map[key];if(!stored)return false;if(curChatId){var r=await sb.from('chats').update({retention_policy:stored}).eq('id',curChatId).select('id').maybeSingle();if(r&&r.error){console.warn('Pelex: chat retention update failed',r.error);return false}if(!r||!r.data){console.warn('Pelex: chat retention update matched no chat');return false}}var u=await sb.auth.updateUser({data:{keep_default:key}});if(u&&u.error){console.warn('Pelex: retention preference update failed',u.error);return false}return true}
-function sheet(){if(!dbOk()||!curChatId||window.__ign)return;
-  var o=document.createElement('div');o.className='pvmodal';o.innerHTML='<div class="pvbox" style="height:auto;max-width:460px"><div class="pvtop"><b>Keep this chat for</b><button type="button" class="pvx" aria-label="Close">\u00d7</button></div><div style="padding:12px 14px 16px;color:#111"><div id="keepMsg" class="muted" style="min-height:18px;font-size:13px"></div><div id="keepList"></div></div></div>';
-  document.body.appendChild(o);o.querySelector('.pvx').onclick=function(){o.remove()};o.addEventListener('click',function(e){if(e.target===o)o.remove()});
-  var cur=ls('pelex_keep')||'standard';
-  sb.from('chats').select('retention_policy').eq('id',curChatId).single().then(function(r){if(r&&r.data&&r.data.retention_policy){var reverse={temporary:'temporary',standard:'standard',medium_long:'medium',long_term:'long',extended:'extended',keep_until_deleted:'keep'};cur=reverse[r.data.retention_policy]||cur}draw()},function(){draw()});
-  function draw(){var L=o.querySelector('#keepList');L.innerHTML='';OPT.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='keepopt'+(x[0]===cur?' on':'');b.innerHTML='<span><b></b><br><small></small></span><span>'+(x[0]===cur?'\u2713':'')+'</span>';b.querySelector('b').textContent=x[1];b.querySelector('small').textContent=x[2];
-    b.onclick=async function(){var ok=await setKeep(x[0]);if(!ok){o.querySelector('#keepMsg').textContent='Saving chat time is not switched on yet.';return}cur=x[0];ls('pelex_keep',x[0]);ls('pelex_keep_asked','1');draw();o.querySelector('#keepMsg').textContent='Saved. This chat will be kept: '+x[2]+'.'};L.appendChild(b)})}}
-$('keepBtn').onclick=sheet;
-$('kaPick').onclick=function(){ask.hidden=true;ls('pelex_keep_asked','1');sheet()};$('kaNo').onclick=function(){ask.hidden=true;ls('pelex_keep_asked','1')};
-$('kaStd').onclick=async function(){ask.hidden=true;ls('pelex_keep_asked','1');ls('pelex_keep','standard');await setKeep('standard')};
-var _ec=ensureChat;ensureChat=async function(t){if(window.__ign)return false;var had=curChatId;var ready=await _ec(t);var d=ls('pelex_keep')||'standard';if(!had&&curChatId)await setKeep(d);return ready===true&&!!curChatId};
-var _sm=saveMsg;saveMsg=function(){if(window.__ign)return Promise.resolve({ok:true,skipped:true});var result=_sm.apply(this,arguments);if(arguments[0]==='assistant'&&curChatId&&!window.__ign&&dbOk()&&!ls('pelex_keep_asked'))ask.hidden=false;return result};
-setInterval(function(){$('keepBtn').hidden=!(curChatId&&!window.__ign&&dbOk())},1500);
+// ---------- Chat retention preference (managed in Settings > Privacy) ----------
+function getKeepDefault(){var key=ls('pelex_keep')||'standard';return OPT.some(function(x){return x[0]===key})?key:'standard'}
+async function setKeep(key){
+ if(!dbOk()||!curUser)return false;
+ var map={temporary:'temporary',standard:'standard',medium:'medium_long',long:'long_term',extended:'extended',keep:'keep_until_deleted'},stored=map[key];
+ if(!stored)return false;
+ if(curChatId){
+  var r=await sb.from('chats').update({retention_policy:stored}).eq('id',curChatId).select('id').maybeSingle();
+  if(r&&r.error){console.warn('Pelex: chat retention update failed',r.error);return false}
+  if(!r||!r.data){console.warn('Pelex: chat retention update matched no chat');return false}
+ }
+ var u=await sb.auth.updateUser({data:{keep_default:key}});
+ if(u&&u.error){console.warn('Pelex: retention preference update failed',u.error);return false}
+ return true
+}
+var keepSelect=$('keepDefault');
+if(keepSelect){
+ keepSelect.value=getKeepDefault();
+ if(curUser&&curUser.user_metadata&&curUser.user_metadata.keep_default){
+  var savedKeep=curUser.user_metadata.keep_default;
+  if(OPT.some(function(x){return x[0]===savedKeep})){keepSelect.value=savedKeep;ls('pelex_keep',savedKeep)}
+ }
+ keepSelect.addEventListener('change',async function(){
+  var key=this.value;ls('pelex_keep',key);
+  if(dbOk()&&curUser){
+   try{var r=await sb.auth.updateUser({data:{keep_default:key}});if(r&&r.error)throw r.error;note('privNote','Your default chat retention preference has been saved.')}
+   catch(e){note('privNote','Could not save this preference to your account. It remains saved on this device.',true)}
+  }else note('privNote','Your default chat retention preference has been saved on this device.');
+ })
+}
+var _ec=ensureChat;ensureChat=async function(t){
+ if(window.__ign)return false;
+ var had=curChatId,ready=await _ec(t),d=getKeepDefault();
+ if(!had&&curChatId&&dbOk()&&curUser)await setKeep(d);
+ return ready===true&&!!curChatId
+};
 // Image generation is temporarily unavailable in Pelex.
 })();
 </script>
@@ -7034,14 +7054,7 @@ body::before{display:none!important;content:none!important}
 .msgactions button.msg-action-icon{width:34px;height:34px;min-width:34px;min-height:34px;padding:6px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:var(--muted);display:inline-grid;place-items:center;font-size:17px;line-height:1}
 .msgactions button.msg-action-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .msgactions button.msg-action-icon:hover{background:var(--soft)!important;color:var(--ink)}.msgactions button.msg-action-icon[aria-pressed="true"]{background:var(--soft)!important;color:var(--btn)}.msgactions button.msg-action-icon:disabled{opacity:.45;cursor:wait}
-#pelexNewChatGrip{display:flex;align-items:center;justify-content:center;width:100%;height:18px;margin:0 auto 2px;padding:0;border:0;background:transparent;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative;z-index:4}
-#pelexNewChatGrip::before{content:"";display:block;width:38px;height:5px;border-radius:99px;background:#aab4c2;box-shadow:0 2px 0 rgba(0,0,0,.10),0 4px 10px rgba(0,0,0,.10);transition:width .12s,background .12s,transform .12s}
-:root[data-theme="dark"] #pelexNewChatGrip::before{background:#71839e}
-#pelexNewChatGrip.dragging::before{width:52px;background:var(--btn);transform:scaleY(1.25)}
-#pelexNewChatGrip.ready::before{width:64px;box-shadow:0 0 0 5px rgba(20,43,82,.14),0 6px 14px rgba(0,0,0,.2)}
-@media(prefers-reduced-motion:reduce){#pelexNewChatGrip::before{transition:none}}
-
-/* Preview polish: clearer, larger sidebar utility controls. */
+#pelexNewChatGrip{display:block;width:100%;height:12px;margin:0;padding:0;border:0;background:transparent;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative;z-index:4;color:transparent;font-size:0;outline:0}\n#pelexNewChatGrip::before{display:none!important;content:none!important}\n\n/* Preview polish: clearer, larger sidebar utility controls. */
 #sbSettingsBtn,#sbAccountBtn{
   width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
   flex:0 0 52px;justify-content:center!important;align-items:center!important;padding:0!important;
