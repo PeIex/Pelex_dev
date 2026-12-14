@@ -20,7 +20,12 @@ export async function onRequest(context) {
   const type = response.headers.get('content-type') || '';
   if (!type.includes('text/html')) return response;
 
-  const rewriter = new HTMLRewriter().on('body', {
+  const previewSupabaseUrl = String(context.env.SUPABASE_URL || '');
+  const previewSupabaseKey = String(context.env.SUPABASE_ANON_KEY || context.env.SUPABASE_PUBLISHABLE_KEY || '');
+  const configScript = '<script>window.PELEX_SUPABASE_URL=' + JSON.stringify(previewSupabaseUrl) + ';window.PELEX_SUPABASE_ANON_KEY=' + JSON.stringify(previewSupabaseKey) + ';</script>';
+  const rewriter = new HTMLRewriter().on('head', {
+    element(element) { element.append(configScript, { html: true }); }
+  }).on('body', {
     element(element) {
       ADDONS.forEach(function(src){ element.append('<script src="' + src + '" defer></script>', { html: true }); });
     }
