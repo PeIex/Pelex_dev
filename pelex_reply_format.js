@@ -123,7 +123,7 @@
         var pre=document.createElement('pre'),cd=document.createElement('code');if(lang)cd.setAttribute('data-language',lang);cd.textContent=buf.join('\n');pre.appendChild(cd);root.appendChild(pre);continue;
       }
       var h=line.match(/^\s{0,3}(#{1,4})\s+(.*)$/);
-      if(h){var hd=document.createElement(h[1].length<=2?'h3':'h4');inline(hd,h[2].replace(/\s+#+\s*$/,'').trim());root.appendChild(hd);i++;continue}
+      if(h){var headingText=h[2].replace(/\s+#+\s*$/,'').trim();var conversational=/^(?:i\b|i['’]m\b|i am\b|i have\b|i['’]ve\b|we\b|you\b|that['’]s\b|that is\b|sure\b|of course\b|hello\b|hi\b|hey\b|good morning\b|good afternoon\b|good evening\b|thanks\b|thank you\b)/i.test(headingText)||/[.!?]$/.test(headingText);if(conversational){var cp=document.createElement('p');inline(cp,headingText);root.appendChild(cp)}else{var hd=document.createElement(h[1].length<=2?'h3':'h4');inline(hd,headingText);root.appendChild(hd)}i++;continue}
       if(isRule(line)){root.appendChild(document.createElement('hr'));i++;continue}
       /* Bold-only lines remain ordinary paragraph text. Only explicit Markdown headings (#) create headings. */
       if((line.indexOf('|')>-1||line.indexOf('\t')>-1)&&i+1<lines.length&&(isTableSep(lines[i+1])||(line.indexOf('\t')>-1&&lines[i+1].indexOf('\t')>-1))){
