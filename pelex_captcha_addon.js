@@ -13,10 +13,7 @@
     try { console.warn('[Pelex CAPTCHA]', scope, stage, detail || ''); } catch (e) {}
   }
   w.capDiag = capDiag;
-  function capOn() {
-    var key = String(w.TURNSTILE_SITE_KEY || '');
-    return !!key && key.indexOf('PASTE_') !== 0;
-  }
+  function capOn() { return false; }
   w.capOn = capOn;
   function tsReady() {
     if (w.turnstile) return Promise.resolve(w.turnstile);
