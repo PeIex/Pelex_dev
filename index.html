@@ -2553,8 +2553,8 @@ function applyUser(u){
   var lo=document.getElementById('logoutBtn');if(lo)lo.hidden=!u;
   if(window.onUserChange)window.onUserChange(u);
 }
-(function(){var el=document.getElementById('authCaptcha');if(!el||!capOn())return;el.style.minHeight='65px';
-  if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting}))capLoad()}).observe(el)}else capLoad()})();
+/* Preview authentication intentionally does not load or require Turnstile. */
+ (function(){var el=document.getElementById('authCaptcha');if(el)el.hidden=true})();
 async function oauth(provider){
   if(!sb){authMsg('Sign-in is unavailable right now. Check your connection.',true);return}
   authMsg('Opening '+provider+'...');
@@ -2566,14 +2566,13 @@ document.getElementById('authSubmit').addEventListener('click',async function(){
   if(!sb){authMsg('Sign-in is unavailable right now. Check your connection.',true);return}
   var em=document.getElementById('authEmail').value.trim().toLowerCase(),pw=document.getElementById('authPass').value;
   if(!em||!pw){authMsg('Enter your email and password.',true);return}
-  if(capOn()&&!capTok){capLoad();authMsg('Tick the box that says Verify you are human, then try again.',true);return}
   var btn=this;btn.disabled=true;authMsg(authMode==='in'?'Signing in...':'Creating your account...');
   try{
     if(authMode==='in'){
-      capDiag('auth','submit',{mode:'signin',captchaTokenPresent:!!capTok});var r=await sb.auth.signInWithPassword({email:em,password:pw,options:capOpts()});
+      var r=await sb.auth.signInWithPassword({email:em,password:pw});
       if(r.error)authMsg(friendly(r.error),true);else{authMsg('');document.getElementById('authPass').value=''}
     }else{
-      capDiag('auth','submit',{mode:'signup',captchaTokenPresent:!!capTok});var r2=await sb.auth.signUp({email:em,password:pw,options:capOpts({emailRedirectTo:location.origin+'/'})});
+      var r2=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+'/'}});
       if(r2.error)authMsg(friendly(r2.error),true);
       else if(!r2.data.session){showCode(em)}
       else{authMsg('');document.getElementById('authPass').value=''}
@@ -2595,8 +2594,7 @@ document.getElementById('authVerify').addEventListener('click',async function(){
 document.getElementById('authResend').addEventListener('click',async function(){
   if(!sb||!pendingEmail)return;
   if(capOn()&&!capTok){authMsg('Tick the box that says Verify you are human, then try again.',true);return}
-  try{var r=await sb.auth.resend({type:'signup',email:pendingEmail,options:capOpts()});authMsg(r.error?friendly(r.error):'A new code is on its way.',!!r.error)}catch(e){authMsg(friendly(e),true)}
-  capReset()});
+  try{var r=await sb.auth.resend({type:'signup',email:pendingEmail});authMsg(r.error?friendly(r.error):'A new code is on its way.',!!r.error)}catch(e){authMsg(friendly(e),true)}});
 document.getElementById('sbAccountBtn').addEventListener('click',async function(){
   if(signedIn){try{var account=await sb.auth.getUser();if(!account.error&&account.data&&account.data.user)applyUser(account.data.user)}catch(e){console.warn('Pelex: account details could not be refreshed',e)}go('settings','account')}else{setAuthMode('in');go('signin')}
 });
