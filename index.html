@@ -2078,7 +2078,7 @@ async function agentAuth(force,skipUser){
     __gt.tok=j.token;__gt.exp=Date.now()+(j.expiresIn||1800000);return j.token}finally{__gt.p=null}})();
   return __gt.p
 }
-function stepWait(el){window.__lastSteps=[];window.__stepsDone=false;window.__stepCb=function(l){try{var label=String(l||'').trim();if(!label||/^(request sent|thinking|processing|working)$/i.test(label))return;if(window.__lastSteps[window.__lastSteps.length-1]!==label)window.__lastSteps.push(label);if(el&&el.classList)el.classList.add('has-task-activity')}catch(e){}}}
+function stepWait(el){window.__lastSteps=[];window.__stepsDone=false;window.__stepCb=function(l){try{var label=String(l||'').trim();if(!label||/^(request sent|thinking|processing|working)$/i.test(label))return;if(window.__lastSteps[window.__lastSteps.length-1]!==label)window.__lastSteps.push(label);if(el&&el.classList){el.classList.add('has-task-activity');el.textContent=label}}catch(e){}}}
 async function askPublicAgent(text,meta){
   var base=AGENT_URL.replace(/\/+$/,'');
   for(var attempt=0;attempt<2;attempt++){
@@ -2227,7 +2227,7 @@ async function turn(text,shown,img,el){
   var userNode;
   if(el){el.classList.remove('live');el.textContent=shown||text;userNode=el}else userNode=add(shown||text,'me',img);
   var wait=add('Thinking...','sys');stepWait(wait);
-  var _ct=shown||text,historyContext=null,userMessageId=newMessageId();
+  wait.classList.add('px-thinking');var _ct=shown||text,historyContext=null,userMessageId=newMessageId();
   try{
     await authReadyPromise;
     if(dbOk()&&window.histOn()){
@@ -2277,8 +2277,8 @@ input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e
 // ---- voice recording ----
 function setLive(on){live=on;silent=0;$('muteBtn').hidden=!on;if(!on){muted=false;$('muteBtn').textContent='Mute'}$('talk').classList.toggle('on',on);document.body.classList.toggle('live',on);$('talk').setAttribute('aria-label',on?'Stop talking':'Talk live');
   if(!on){stopSpeaking();clearInterval(timer);heard=false;
-    if(rec&&rec.state==='recording'){rec.__pelexManualStop=true;rec.stop();}
-    $('mic').classList.remove('recording');busy=false;closeMic()}}
+    if(rec&&rec.state==='recording'){rec.__pelexManualStop=true;try{rec.requestData()}catch(e){}rec.stop();}
+    $('mic').classList.remove('recording');busy=false;if(!rec||rec.state!=='recording')closeMic()}}
 function listen(){return listenRec()}
 async function listenRec(){
   if(busy||muted)return;
@@ -7098,5 +7098,7 @@ var barwrap=document.querySelector('#v-chat .barwrap');if(barwrap&&!document.get
 <script src="/pelex_ui_corrections.js?v=1"></script>
 <script src="/pelex_business_date_sync.js?v=1"></script>
 <script src="/pelex_reply_format.js?v=4"></script>
+
+<style id="pelex-task-visibility">#chat .msg.sys.px-thinking:not(.has-task-activity){display:none!important}#chat .msg.sys.px-thinking.has-task-activity{display:block!important}</style>
 </body>
 </html>
