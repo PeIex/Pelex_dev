@@ -1911,14 +1911,14 @@ main{min-height:0;height:100%;overflow:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.9.0/mammoth.browser.min.js"></script>\n<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>\n<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>\n<script src="/pelex_local_reader.js"></script>
-<script src="/pelex_captcha_addon.js?v=1"></script>
+<script>window.capOn=function(){return false};window.capTok="";window.capOpts=function(o){return o||{}};window.capReset=function(){};window.capLoad=function(){};window.capDiag=function(){};</script>
 <script>
 // ====== SET THIS ======
-var WEBHOOK_URL = 'https://pelexn8n.onrender.com/webhook/c2ec155c-7985-4c79-90a3-73c7ae499854/chat';
-var PERSONAL_WEBHOOK_URL = 'https://pelexn8n.onrender.com/webhook/c9b40769-e309-45e7-951f-ab531c535635/chat';
+var WEBHOOK_URL = 'PASTE_PREVIEW_BACKEND_URL_HERE';
+var PERSONAL_WEBHOOK_URL = 'PASTE_PREVIEW_PERSONAL_BACKEND_URL_HERE';
 var BUSINESS_WEBHOOK_URL = 'PASTE_BUSINESS_CHAT_URL_HERE';
 var NETLIFY_FN_BASE=''; /* Voice runs through the Cloudflare Worker. */
-AGENT_URL = 'https://pelex-edge-shield.pelumiephraim9.workers.dev'; // the Cloudflare shield address (or the Render address). While it says PASTE_, public chat keeps using n8n
+AGENT_URL = 'https://pelex-preview-backend.pages.dev'; // Isolated Pelex Preview Pages backend.
 var N8N_RETIRED = true; // n8n is switched off: every chat goes to the code backend, and a backend problem is shown instead of hidden
 // ======================
 var $ = function(i){return document.getElementById(i)};
@@ -1932,7 +1932,7 @@ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudf
 function add(t,cls,img,retryFn){
   // Older backend deployments may still emit frontend-hosted media links.
   // Route every generated media preview/download to the backend that serves the file.
-  if(typeof t==='string')t=t.replace(/https?:\/\/(?:www\.)?pelex\.tech(?=\/media\/download(?:\?|$))/gi,'https://pelexn8n.onrender.com');
+  /* Preview media URLs are served by the preview backend; never rewrite them to production. */
   try{if(typeof t==='string'&&t){var hh=(window.__hist=window.__hist||[]);if(cls==='me')hh.push({role:'user',content:t});else if(!cls)hh.push({role:'assistant',content:t});if(hh.length>40)hh.splice(0,hh.length-40)}}catch(e){}var d=document.createElement('div');d.className='msg '+(cls||'');
   if(img){var imgs=Array.isArray(img)?img:[img],box=d;if(imgs.length>1){box=document.createElement('div');box.className='imgs';d.appendChild(box)}imgs.forEach(function(src){var im=document.createElement('img');im.src=src;im.alt='Uploaded image';box.appendChild(im)})}
   var textNode=document.createElement('div');
@@ -1992,7 +1992,6 @@ function add(t,cls,img,retryFn){
         .then(function(){cp.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';cp.title='Copied';setTimeout(function(){cp.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>';cp.title='Copy'},1200)});
     };
     row.appendChild(cp);
-    var responseId=newMessageId();
     var responseId=newMessageId();var feedbackWrap=document.createElement('div');feedbackWrap.className='feedback-picker';feedbackWrap.style.cssText='position:relative;display:inline-flex';
     var emoji=document.createElement('button');emoji.type='button';emoji.className='msg-action-icon';emoji.setAttribute('aria-label','Rate response');emoji.title='Rate response';emoji.textContent='😊';
     var choices=document.createElement('div');choices.hidden=true;choices.style.cssText='position:absolute;bottom:calc(100% + 8px);left:0;z-index:8;display:flex;gap:6px;padding:7px;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 5px 18px rgba(0,0,0,.12)';
@@ -2035,7 +2034,7 @@ async function showErr(e){
   if(e&&e.backend){add('Pelex could not send that message: '+(e.message||'The AI service is temporarily unavailable. Please try again.'),'sys');return}
   if(e&&e.name==='TypeError'){
     if(await netDown())add(NET_MSG,'sys');
-    else add('The connection to Pelex was interrupted while sending. Your message is still visible above; please retry it.','sys');
+    else add('The preview backend connection failed. Check that pelex-preview-backend is deployed and reachable, then retry your message.','sys');
     return;
   }
   if(e&&e.message)add('Pelex could not send that message: '+e.message,'sys');
@@ -2079,7 +2078,7 @@ async function agentAuth(force,skipUser){
     __gt.tok=j.token;__gt.exp=Date.now()+(j.expiresIn||1800000);return j.token}finally{__gt.p=null}})();
   return __gt.p
 }
-function stepWait(el){window.__lastSteps=['Request sent'];window.__stepsDone=false;function paint(){try{var sp=el.querySelector('span')||el,h=document.createElement('div');h.className='act';window.__lastSteps.forEach(function(x,i){var r=document.createElement('div');r.className='actrow'+(i===window.__lastSteps.length-1?' now':'');r.textContent=(i===window.__lastSteps.length-1?'\u2022 ':'\u2713 ')+x;h.appendChild(r)});sp.replaceChildren(h)}catch(e){}}window.__stepCb=function(l){try{if(l&&window.__lastSteps[window.__lastSteps.length-1]!==l)window.__lastSteps.push(l);paint()}catch(e){}};paint()}
+function stepWait(el){window.__lastSteps=[];window.__stepsDone=false;window.__stepCb=function(l){try{var label=String(l||'').trim();if(!label||/^(request sent|thinking|processing|working)$/i.test(label))return;if(window.__lastSteps[window.__lastSteps.length-1]!==label)window.__lastSteps.push(label);if(el&&el.classList)el.classList.add('has-task-activity')}catch(e){}}}
 async function askPublicAgent(text,meta){
   var base=AGENT_URL.replace(/\/+$/,'');
   for(var attempt=0;attempt<2;attempt++){
@@ -2278,7 +2277,7 @@ input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e
 // ---- voice recording ----
 function setLive(on){live=on;silent=0;$('muteBtn').hidden=!on;if(!on){muted=false;$('muteBtn').textContent='Mute'}$('talk').classList.toggle('on',on);document.body.classList.toggle('live',on);$('talk').setAttribute('aria-label',on?'Stop talking':'Talk live');
   if(!on){stopSpeaking();clearInterval(timer);heard=false;
-    if(rec&&rec.state==='recording')rec.stop();
+    if(rec&&rec.state==='recording'){rec.__pelexManualStop=true;rec.stop();}
     $('mic').classList.remove('recording');busy=false;closeMic()}}
 function listen(){return listenRec()}
 async function listenRec(){
@@ -2308,10 +2307,10 @@ async function listenRec(){
     clearInterval(timer);$('mic').classList.remove('recording');
     if(ptt&&Date.now()-startedAt<400){ptt=false;releaseSoon();return}
     if(!heard&&!an&&Date.now()-startedAt>=400)heard=true; /* No analyser on this phone: submit the captured clip instead of silently discarding it. */
-    if(!heard){if(live){silent++;if(vpref('handsfree',true))listen();else releaseSoon()}else releaseSoon();return}
-    silent=0;ptt=false;
     var actualMime=recording.mimeType||mime;
     var blob=new Blob(chunks,{type:actualMime});
+    if(!heard&&!recording.__pelexManualStop){if(live){silent++;if(vpref('handsfree',true))listen();else releaseSoon()}else releaseSoon();return}
+    silent=0;ptt=false;
     if(!blob.size){add('No audio was captured. Please try again and speak after tapping the microphone.','sys');releaseSoon();return}
     await handleAudio(blob,actualMime);
   };
@@ -2335,7 +2334,7 @@ async function handleAudio(blob,mime){
     var r=await sttCall(b64,mime);
     note.remove();
     if(r.text){r.text=r.text.replace(/\([^)]{0,40}\)|\[[^\]]{0,40}\]/g,'').trim();if(r.text.replace(/[^\p{L}\p{N}]/gu,'').length<2)r.text=''}
-    if(!r.text){if(!live)add('I could not make out that recording. Try again.','sys');busy=false;if(live&&vpref('handsfree',true))listen();else releaseSoon();return}
+    if(!r.text){if(!live)add('No transcription was captured. Please try recording again.','sys');busy=false;if(live&&vpref('handsfree',true))listen();else releaseSoon();return}
     if(live&&r.text.split(/\s+/).length<=8&&/\b(talk (to you )?later|goodbye|bye bye|bye|end (the )?call|stop listening)\b/i.test(r.text)){
       add(r.text,'me');add('Talk later! I am here whenever you need me.');busy=false;setLive(false);return}
     if(!live){var before=(input.value||'').trim(),transcript=String(r.text||'').trim();if(!transcript){busy=false;add('No transcription was captured. Please try recording again.','sys');return}input.value=(before?before+' ':'')+transcript;input.focus();input.dispatchEvent(new Event('input',{bubbles:true}));if(input.value.trim())add('Transcription added to your message. Review it and tap Send when ready.','sys');busy=false;return}
@@ -2345,12 +2344,12 @@ async function handleAudio(blob,mime){
   busy=false;
   if(live&&vpref('handsfree',true)) listen();else releaseSoon();
 }
-$('mic').onclick=function(){if(!vpref('handsfree',true))return;unlockAudio();if(rec&&rec.state==='recording'){rec.stop();return}listen()};
+$('mic').onclick=function(){if(!vpref('handsfree',true))return;unlockAudio();if(rec&&rec.state==='recording'){rec.__pelexManualStop=true;rec.stop();return}listen()};
 /* push to talk: hold the mic to speak, release to send (used when Hands-free is off) */
 $('mic').addEventListener('pointerdown',function(e){if(vpref('handsfree',true))return;e.preventDefault();unlockAudio();ptt=true;pttHeld=true;listen()});
 ['pointerup','pointercancel','pointerleave'].forEach(function(ev){$('mic').addEventListener(ev,function(){
   if(!ptt||!pttHeld)return;pttHeld=false;
-  if(rec&&rec.state==='recording')rec.stop();
+  if(rec&&rec.state==='recording'){rec.__pelexManualStop=true;rec.stop()}
   else setTimeout(function(){if(!rec||rec.state!=='recording')ptt=false},1500)})});
 $('mic').addEventListener('contextmenu',function(e){e.preventDefault()});
 $('muteBtn').onclick=function(){muted=!muted;this.textContent=muted?'Unmute':'Mute';
@@ -2498,9 +2497,9 @@ if(v==='settings')tab(t||'home');app.classList.remove('open')}
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go,b.dataset.tab)})});
 
 // ---- Sign in (Supabase) ----
-var SB_URL='https://lmqcbiiggcgppwfonlpn.supabase.co';
-var SB_KEY='sb_publishable_qeB6BYPzhFGfo695cucUJg_dQsl_7QR';
-var sb=null;try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{experimental:{passkey:true}}})}catch(e){}
+var SB_URL=String(window.PELEX_SUPABASE_URL||'').trim();
+var SB_KEY=String(window.PELEX_SUPABASE_ANON_KEY||'').trim();
+var sb=null;try{if(window.supabase&&SB_URL&&SB_KEY)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{experimental:{passkey:true}}})}catch(e){}
 var signedIn=false, authMode='in', authReadyPromise=Promise.resolve(false);
 function authMsg(t,bad){var m=document.getElementById('authMsg');m.textContent=t||'';m.style.color=bad?'#b3261e':''}
 function setAuthMode(m){
@@ -2535,14 +2534,14 @@ function applyUser(u){
 (function(){var el=document.getElementById('authCaptcha');if(!el||!capOn())return;el.style.minHeight='65px';
   if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es.some(function(x){return x.isIntersecting}))capLoad()}).observe(el)}else capLoad()})();
 async function oauth(provider){
-  if(!sb){authMsg('Sign-in is unavailable right now. Check your connection.',true);return}
+  if(!sb){authMsg('Preview sign-in is not configured yet. Add the preview Supabase URL and publishable key to the Preview environment.',true);return}
   authMsg('Opening '+provider+'...');
   var r=await sb.auth.signInWithOAuth({provider:provider,options:{redirectTo:location.origin+'/',queryParams:{prompt:'select_account consent'}}});
   if(r.error)authMsg(friendly(r.error),true)}
 document.getElementById('authGoogle').addEventListener('click',function(){oauth('google')});
 document.getElementById('authGithub').addEventListener('click',function(){oauth('github')});
 document.getElementById('authSubmit').addEventListener('click',async function(){
-  if(!sb){authMsg('Sign-in is unavailable right now. Check your connection.',true);return}
+  if(!sb){authMsg('Preview sign-in is not configured yet. Add the preview Supabase URL and publishable key to the Preview environment.',true);return}
   var em=document.getElementById('authEmail').value.trim().toLowerCase(),pw=document.getElementById('authPass').value;
   if(!em||!pw){authMsg('Enter your email and password.',true);return}
   if(capOn()&&!capTok){capLoad();authMsg('Tick the box that says Verify you are human, then try again.',true);return}
