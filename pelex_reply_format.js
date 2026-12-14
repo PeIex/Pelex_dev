@@ -125,9 +125,7 @@
       var h=line.match(/^\s{0,3}(#{1,4})\s+(.*)$/);
       if(h){var hd=document.createElement(h[1].length<=2?'h3':'h4');inline(hd,h[2].replace(/\s+#+\s*$/,'').trim());root.appendChild(hd);i++;continue}
       if(isRule(line)){root.appendChild(document.createElement('hr'));i++;continue}
-      if(/^\s*\*\*[^*].*\*\*\s*$/.test(line)&&line.trim().length<100){
-        var heading=document.createElement('h3');inline(heading,line.trim().replace(/^\*\*|\*\*$/g,''));root.appendChild(heading);i++;continue;
-      }
+      /* Bold-only lines remain ordinary paragraph text. Only explicit Markdown headings (#) create headings. */
       if((line.indexOf('|')>-1||line.indexOf('\t')>-1)&&i+1<lines.length&&(isTableSep(lines[i+1])||(line.indexOf('\t')>-1&&lines[i+1].indexOf('\t')>-1))){
         var rows=[];
         if(isTableSep(lines[i+1])){rows.push(line.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(function(x){return x.trim()}));i+=2;while(i<lines.length&&lines[i].trim()&&lines[i].indexOf('|')>-1){rows.push(lines[i++].replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(function(x){return x.trim()}))}}
