@@ -2277,8 +2277,8 @@ input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!e
 // ---- voice recording ----
 function setLive(on){live=on;silent=0;$('muteBtn').hidden=!on;if(!on){muted=false;$('muteBtn').textContent='Mute'}$('talk').classList.toggle('on',on);document.body.classList.toggle('live',on);$('talk').setAttribute('aria-label',on?'Stop talking':'Talk live');
   if(!on){stopSpeaking();clearInterval(timer);heard=false;
-    if(rec&&rec.state==='recording'){rec.__pelexManualStop=true;try{rec.requestData()}catch(e){}rec.stop();}
-    $('mic').classList.remove('recording');busy=false;if(!rec||rec.state!=='recording')closeMic()}}
+    var recordingToFlush=!!(rec&&rec.state==='recording');if(recordingToFlush){rec.__pelexManualStop=true;try{rec.requestData()}catch(e){}rec.stop();}
+    $('mic').classList.remove('recording');busy=false;if(!recordingToFlush)closeMic()}}
 function listen(){return listenRec()}
 async function listenRec(){
   if(busy||muted)return;
