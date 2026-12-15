@@ -2078,7 +2078,7 @@ async function agentAuth(force,skipUser){
     __gt.tok=j.token;__gt.exp=Date.now()+(j.expiresIn||1800000);return j.token}finally{__gt.p=null}})();
   return __gt.p
 }
-function stepWait(el,requestText){window.__lastSteps=[];window.__stepsDone=false;var q=String(requestText||'');var task=/\\b(search|look\\s*up|find\\s+(?:online|on the web|information)|browse|research|latest|current price|market price|news|weather)\\b/i.test(q);var label=task?'Searching the internet':'';if(label){window.__lastSteps.push(label);el.classList.add('has-task-activity');el.textContent=label}window.__stepCb=function(l){try{var next=String(l||'').trim();if(!next||/^(request sent|thinking|processing|working|response received)$/i.test(next))return;if(window.__lastSteps[window.__lastSteps.length-1]!==next)window.__lastSteps.push(next);if(el&&el.classList){el.classList.add('has-task-activity');el.textContent=next}}catch(e){}}}
+function stepWait(el){window.__lastSteps=[];window.__stepsDone=false;window.__stepCb=function(l){try{var label=String(l||'').trim();if(!label||/^(request sent|thinking|processing|working)$/i.test(label))return;if(window.__lastSteps[window.__lastSteps.length-1]!==label)window.__lastSteps.push(label);if(el&&el.classList){el.classList.add('has-task-activity');el.textContent=label}}catch(e){}}}
 async function askPublicAgent(text,meta){
   var base=AGENT_URL.replace(/\/+$/,'');
   for(var attempt=0;attempt<2;attempt++){
@@ -2226,7 +2226,7 @@ var pendingDoc=null;
 async function turn(text,shown,img,el){
   var userNode;
   if(el){el.classList.remove('live');el.textContent=shown||text;userNode=el}else userNode=add(shown||text,'me',img);
-  var wait=add('Thinking...','sys');stepWait(wait,text);
+  var wait=add('Thinking...','sys');stepWait(wait);
   wait.classList.add('px-thinking');var _ct=shown||text,historyContext=null,userMessageId=newMessageId();
   try{
     await authReadyPromise;
@@ -2249,7 +2249,7 @@ async function turn(text,shown,img,el){
     }
     var node;
     var retryFn=function(){
-      var w2=add('Thinking...','sys');stepWait(w2,text);
+      var w2=add('Thinking...','sys');stepWait(w2);
       return askAgentRetry(text).then(function(r2){w2.remove();node.remove();node=add(r2,null,null,retryFn)})
         .catch(function(e2){w2.remove();return showErr(e2)});
     };
@@ -7101,39 +7101,5 @@ var barwrap=document.querySelector('#v-chat .barwrap');if(barwrap&&!document.get
 <script src="/pelex_reply_format.js?v=4"></script>
 
 <style id="pelex-task-visibility">#chat .msg.sys.px-thinking:not(.has-task-activity){display:none!important}#chat .msg.sys.px-thinking.has-task-activity{display:block!important}</style>
-
-<style id="pelex-preview-1-5">
-/* Preview task status: only real task requests or streamed backend stages are visible. */
-#chat .msg.sys.px-thinking:not(.has-task-activity){display:none!important}
-#chat .msg.sys.px-thinking.has-task-activity{display:block!important;align-self:flex-start!important;margin:8px 0!important;padding:4px 0!important;background:transparent!important;border:0!important;color:var(--muted)!important;font-size:13px!important}
-/* The swipe target stays invisible; no instructional pill or permanent handle. */
-#pelexNewChatGrip{height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:transparent!important}
-#pelexNewChatGrip::before{display:none!important;content:none!important}
-#pelexNewChatGrip .pelex-newchat-ring{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:32px;height:32px}
-#pelexNewChatGrip.ready .pelex-newchat-ring{animation:pelexNewChatRing .9s linear forwards}
-/* Slim rounded scroll position marker, visible only while the chat is moving. */
-#pelexChatScrollTrack{position:absolute;z-index:7;right:4px;top:8px;bottom:8px;width:4px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .22s ease;background:transparent}
-#pelexChatScrollTrack.visible{opacity:1}
-#pelexChatScrollThumb{position:absolute;left:0;top:0;width:4px;min-height:22px;border-radius:99px;background:var(--muted);opacity:.58;will-change:transform,height}
-/* Composer proportions follow the supplied reference: moderate inset, compact controls. */
-#v-chat .barwrap{padding-left:16px!important;padding-right:16px!important}
-#v-chat .bar{padding-left:0!important;padding-right:0!important;gap:8px!important}
-#v-chat .field{min-height:64px!important;padding:6px 9px!important;gap:6px!important;border-radius:999px!important;box-sizing:border-box!important}
-#v-chat .field .ic{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important}
-#v-chat .field #mic{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;box-shadow:none!important;background:var(--soft)!important;color:var(--ink)!important}
-#v-chat .field #mic svg{width:21px!important;height:21px!important;stroke:currentColor!important}
-#v-chat .field #send{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
-#v-chat .field textarea#in{min-height:42px!important;padding:8px 5px!important;line-height:1.4!important}
-@media(max-width:600px){#v-chat .barwrap{padding-left:16px!important;padding-right:16px!important}#v-chat .field{min-height:62px!important;padding:6px 8px!important}}
-@media(prefers-reduced-motion:reduce){#pelexChatScrollTrack{transition:none}}
-</style>
-<script id="pelex-preview-1-5-behavior">
-(function(){
-  function removeSwipeHint(){document.querySelectorAll('button,div,span,p').forEach(function(n){if(n.id==='pelexNewChatGrip')return;if(n.children.length===0&&String(n.textContent||'').trim()==='Swipe up here for a new chat')n.remove()})}
-  function installChatScroll(){var chat=document.getElementById('chat');if(!chat||chat.dataset.pelexScrollReady)return;chat.dataset.pelexScrollReady='1';if(getComputedStyle(chat).position==='static')chat.style.position='relative';var track=document.createElement('div');track.id='pelexChatScrollTrack';track.setAttribute('aria-hidden','true');var thumb=document.createElement('div');thumb.id='pelexChatScrollThumb';track.appendChild(thumb);chat.appendChild(track);var hideTimer=null;function update(show){var max=chat.scrollHeight-chat.clientHeight;if(max<=3){track.classList.remove('visible');return}var h=Math.max(22,chat.clientHeight/chat.scrollHeight*chat.clientHeight);var travel=Math.max(0,chat.clientHeight-h);var y=max?chat.scrollTop/max*travel:0;thumb.style.height=h+'px';thumb.style.transform='translateY('+y+'px)';if(show){track.classList.add('visible');clearTimeout(hideTimer);hideTimer=setTimeout(function(){track.classList.remove('visible')},850)}}chat.addEventListener('scroll',function(){update(true)},{passive:true});if(window.ResizeObserver){new ResizeObserver(function(){update(false)}).observe(chat)}window.addEventListener('resize',function(){update(false)},{passive:true});update(false)}
-  function init(){removeSwipeHint();installChatScroll();var chat=document.getElementById('chat');if(chat&&window.MutationObserver){new MutationObserver(function(){removeSwipeHint();installChatScroll()}).observe(chat,{childList:true,subtree:true})}}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
 </body>
 </html>
