@@ -2078,7 +2078,7 @@ async function agentAuth(force,skipUser){
     __gt.tok=j.token;__gt.exp=Date.now()+(j.expiresIn||1800000);return j.token}finally{__gt.p=null}})();
   return __gt.p
 }
-function stepWait(el){window.__lastSteps=[];window.__stepsDone=false;window.__stepCb=function(l){try{var label=String(l||'').trim();if(!label||/^(request sent|thinking|processing|working)$/i.test(label))return;if(window.__lastSteps[window.__lastSteps.length-1]!==label)window.__lastSteps.push(label);if(el&&el.classList){el.classList.add('has-task-activity');el.textContent=label}}catch(e){}}}
+function stepWait(el,requestText){window.__lastSteps=[];window.__stepsDone=false;var task=/\b(search|look\s*up|lookup|find\s+(?:online|on the web|information)|browse|research|latest|current price|market price|news|weather|xauusd|forex|exchange rate|gold price|silver price|stock price|crypto price)\b/i.test(String(requestText||''));if(task){el.classList.add('has-task-activity');el.textContent='Searching the internet'}window.__stepCb=function(l){try{var label=String(l||'').trim();if(!label||/^(request sent|thinking|processing|working|response received|response received\.)$/i.test(label))return;if(window.__lastSteps[window.__lastSteps.length-1]!==label)window.__lastSteps.push(label);if(el&&el.classList){el.classList.add('has-task-activity');el.textContent=label}}catch(e){}}}
 async function askPublicAgent(text,meta){
   var base=AGENT_URL.replace(/\/+$/,'');
   for(var attempt=0;attempt<2;attempt++){
@@ -2226,7 +2226,7 @@ var pendingDoc=null;
 async function turn(text,shown,img,el){
   var userNode;
   if(el){el.classList.remove('live');el.textContent=shown||text;userNode=el}else userNode=add(shown||text,'me',img);
-  var wait=add('Thinking...','sys');stepWait(wait);
+  var wait=add('Thinking...','sys');stepWait(wait,text);
   wait.classList.add('px-thinking');var _ct=shown||text,historyContext=null,userMessageId=newMessageId();
   try{
     await authReadyPromise;
@@ -2249,7 +2249,7 @@ async function turn(text,shown,img,el){
     }
     var node;
     var retryFn=function(){
-      var w2=add('Thinking...','sys');stepWait(w2);
+      var w2=add('Thinking...','sys');stepWait(w2,text);
       return askAgentRetry(text).then(function(r2){w2.remove();node.remove();node=add(r2,null,null,retryFn)})
         .catch(function(e2){w2.remove();return showErr(e2)});
     };
@@ -7101,5 +7101,24 @@ var barwrap=document.querySelector('#v-chat .barwrap');if(barwrap&&!document.get
 <script src="/pelex_reply_format.js?v=4"></script>
 
 <style id="pelex-task-visibility">#chat .msg.sys.px-thinking:not(.has-task-activity){display:none!important}#chat .msg.sys.px-thinking.has-task-activity{display:block!important}</style>
+
+<style id="pelex-preview-forward-fixes">
+/* New-chat gesture is an invisible hit area, not a row in the composer layout. */
+#v-chat .barwrap{position:relative!important}
+#pelexNewChatGrip{position:absolute!important;left:0!important;right:0!important;bottom:100%!important;width:100%!important;height:38px!important;margin:0!important;padding:0!important;display:block!important;opacity:0!important;background:transparent!important;border:0!important;z-index:12!important;touch-action:none!important;cursor:default!important}
+#pelexNewChatGrip::before{display:none!important;content:none!important}
+#pelexNewChatGrip .pelex-newchat-ring{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:30px!important;height:30px!important;display:none!important;border:3px solid #dce6f7!important;border-top-color:var(--btn)!important;border-radius:50%!important;box-sizing:border-box!important;opacity:1!important}
+#pelexNewChatGrip.ready{opacity:1!important}
+#pelexNewChatGrip.ready .pelex-newchat-ring{display:block!important;animation:pelexNewChatRing .9s linear forwards!important}
+/* Compact scroll-position marker, visible only during scrolling. */
+#chat{position:relative}
+#pelexChatScrollTrack{position:absolute;z-index:9;right:3px;top:8px;bottom:8px;width:4px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .2s ease}
+#pelexChatScrollTrack.visible{opacity:1}
+#pelexChatScrollThumb{position:absolute;left:0;top:0;width:4px;min-height:24px;border-radius:99px;background:var(--muted);opacity:.62;will-change:transform,height}
+@media(prefers-reduced-motion:reduce){#pelexChatScrollTrack{transition:none}}
+</style>
+<script id="pelex-preview-scroll-indicator">
+(function(){function init(){var chat=document.getElementById('chat');if(!chat||chat.dataset.pxScrollInit)return;chat.dataset.pxScrollInit='1';var track=document.createElement('div');track.id='pelexChatScrollTrack';track.setAttribute('aria-hidden','true');var thumb=document.createElement('div');thumb.id='pelexChatScrollThumb';track.appendChild(thumb);chat.appendChild(track);var timer;function update(show){var max=chat.scrollHeight-chat.clientHeight;if(max<=2){track.classList.remove('visible');return}var h=Math.max(24,chat.clientHeight/chat.scrollHeight*chat.clientHeight);var y=(chat.scrollTop/max)*Math.max(0,chat.clientHeight-h);thumb.style.height=h+'px';thumb.style.transform='translateY('+y+'px)';if(show){track.classList.add('visible');clearTimeout(timer);timer=setTimeout(function(){track.classList.remove('visible')},800)}}chat.addEventListener('scroll',function(){update(true)},{passive:true});if(window.ResizeObserver)new ResizeObserver(function(){update(false)}).observe(chat);new MutationObserver(function(){update(false)}).observe(chat,{childList:true,subtree:true});window.addEventListener('resize',function(){update(false)},{passive:true});update(false)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init()})();
+</script>
 </body>
 </html>
