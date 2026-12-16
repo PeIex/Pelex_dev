@@ -1,7 +1,9 @@
 // Serves ArtCraft web apps from the R2 bucket bound to this Pages project as ARTCRAFT_R2.
-// Request:  /artcraft/apps/photocraft/          -> R2 key  photocraft/index.html
-// Request:  /artcraft/apps/photocraft/app.js    -> R2 key  photocraft/app.js
-// The bucket must hold each app's files under its own folder, named exactly as the app id.
+// Bucket layout: pelex-artcraft-assets / artcraft-wasm / <app> / files
+// Request:  /artcraft/apps/photocraft/          -> R2 key  artcraft-wasm/photocraft/index.html
+// Request:  /artcraft/apps/photocraft/app.js    -> R2 key  artcraft-wasm/photocraft/app.js
+
+const ROOT_PREFIX = 'artcraft-wasm/';
 
 const TYPES = {
   html: 'text/html; charset=utf-8',
@@ -34,10 +36,11 @@ export async function onRequestGet(context) {
   }
 
   const url = new URL(context.request.url);
-  let key = decodeURIComponent(url.pathname.replace(/^\/artcraft\/apps\//, '')).replace(/^\/+/, '');
-  if (key.includes('..')) return new Response('Not found', { status: 404 });
-  if (!key || key.endsWith('/')) key += 'index.html';
+  let path = decodeURIComponent(url.pathname.replace(/^\/artcraft\/apps\//, '')).replace(/^\/+/, '');
+  if (path.includes('..')) return new Response('Not found', { status: 404 });
+  if (!path || path.endsWith('/')) path += 'index.html';
 
+  const key = ROOT_PREFIX + path;
   const object = await bucket.get(key);
   if (!object) return new Response('Not found', { status: 404 });
 
