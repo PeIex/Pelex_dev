@@ -113,7 +113,7 @@
    console.warn('ArtCraft desktop download is not available yet:',slug);
    return;
   }
-  openAppInsidePelex('/public/artcraft/apps/'+encodeURIComponent(slug)+'/',app[1]);
+  openAppInsidePelex('/artcraft/apps/'+encodeURIComponent(slug)+'/',app[1]);
  }
  function loadPackageManifest(){
   fetch('/public/artcraft/package-manifest.json',{cache:'no-store'}).then(function(r){
