@@ -88,10 +88,10 @@
   grid.innerHTML=APPS.map(function(a){
    var slug=a[0],name=a[1],desc=a[2],src=APP_ICON_URLS[slug]||(VERIFIED_ICONS[slug]?ROOT+'/apps/'+slug+'/icon.webp':'');
    var icon=src?'<img class="px-art-icon" src="'+src+'" alt="'+esc(name)+' icon" loading="lazy" decoding="async">':'<span class="px-art-monogram" aria-hidden="true">'+esc(name.split(/\\s+/).map(function(x){return x[0]}).join('').slice(0,2).toUpperCase())+'</span>';
-   return '<article class="px-art-card" data-artcraft-id="'+esc(slug)+'" role="button" tabindex="0" aria-label="Open '+esc(name)+'"><div class="px-art-cardtop">'+icon+'<h3>'+esc(name)+'</h3></div><p>'+esc(desc)+'</p><div class="px-art-status">Open inside Pelex</div></article>';
+   return '<article class="px-art-card" data-artcraft-id="'+esc(slug)+'" role="button" tabindex="0" aria-label="Open '+esc(name)+'"><div class="px-art-cardtop">'+icon+'<h3>'+esc(name)+'</h3></div><p>'+esc(desc)+'</p><div class="px-art-status">'+(DESKTOP[slug]?'<a class="px-art-download" data-download-for="'+esc(slug)+'" href="#" aria-disabled="true">Download for Windows</a>':'Open inside Pelex')+'</div></article>';
   }).join('');
   Array.prototype.forEach.call(grid.querySelectorAll('.px-art-card[data-artcraft-id]'),function(card){
-   card.addEventListener('click',function(e){
+   card.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-download-for]'))return;
     e.preventDefault();e.stopPropagation();
     launchArtCraftCard(card.getAttribute('data-artcraft-id'));
    });
@@ -104,15 +104,11 @@
   loadPackageManifest();
  }
  var ARTCRAFT_DOWNLOADS={};
+ var DESKTOP={filmcraft:1,anicraft:1};
  function launchArtCraftCard(slug){
   var app=APPS.find(function(item){return item[0]===slug});
   if(!app)return;
-  if(slug==='filmcraft'||slug==='anicraft'){
-   var download=ARTCRAFT_DOWNLOADS[slug];
-   if(download){window.location.assign(download);return;}
-   console.warn('ArtCraft desktop download is not available yet:',slug);
-   return;
-  }
+  if(DESKTOP[slug])return;
   openAppInsidePelex('/artcraft/apps/'+encodeURIComponent(slug)+'/',app[1]);
  }
  function loadPackageManifest(){
@@ -126,6 +122,7 @@
     if(pkg.platform==='desktop'){
      var url=pkg.download_url||pkg.download_path;
      if(url)ARTCRAFT_DOWNLOADS[pkg.id]=url;
+     document.querySelectorAll('[data-download-for="'+pkg.id+'"]').forEach(function(a){if(url){a.href=url;a.removeAttribute('aria-disabled');}else{a.textContent='Windows download coming soon';}});
     }
    });
   }).catch(function(error){
