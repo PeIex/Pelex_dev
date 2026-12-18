@@ -1363,6 +1363,50 @@ main{min-height:0;height:100%;overflow:hidden}
 #chat>.msg:not(.sys){background:transparent!important;background-image:none!important;border:0!important;border-color:transparent!important;box-shadow:none!important;color:var(--ink)!important;border-radius:0!important;padding:8px 0!important}
 #chat>.msg.me:not(.sys){background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:var(--ink)!important;border-radius:0!important;padding:8px 0!important}
 #chat>.msg.me .txtp{color:var(--ink)!important}
+
+/* Pelex preview — match the approved glass-orb mobile mockup */
+#v-chat{background:#eaf0ff!important;color:#10245e!important}
+#v-chat .chatbody{position:relative;isolation:isolate;justify-content:flex-start!important;gap:0!important;overflow-y:auto;background:linear-gradient(145deg,#eaf0ff 0%,#dfe8ff 48%,#e8eaff 100%)!important;padding:clamp(190px,27vh,270px) 22px 24px!important}
+#v-chat .chatbody:before{content:"";position:absolute;z-index:-1;pointer-events:none;top:clamp(8px,3vh,30px);left:50%;transform:translateX(-50%);width:min(86vw,390px);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 33% 20%,rgba(255,255,255,.98) 0 9%,rgba(239,245,255,.94) 18%,transparent 34%),radial-gradient(ellipse at 58% 67%,#0b1c55 0 23%,#233d8c 39%,rgba(80,128,226,.7) 54%,transparent 70%),radial-gradient(ellipse at 30% 54%,#b5d1ff 0 18%,#f1f5ff 48%,transparent 72%);filter:drop-shadow(0 22px 32px rgba(48,76,150,.22))}
+#v-chat .chatbody:after{content:"";position:absolute;z-index:-1;pointer-events:none;top:clamp(105px,16vh,165px);left:-18%;width:136%;height:26%;border-radius:50%;transform:rotate(8deg);background:linear-gradient(100deg,transparent 5%,rgba(255,255,255,.76) 20%,rgba(114,177,255,.58) 36%,rgba(176,145,255,.4) 51%,rgba(255,255,255,.72) 67%,transparent 88%);filter:blur(13px)}
+#v-chat #hello{display:block!important;max-width:500px;margin:clamp(225px,35vh,350px) auto 0!important;color:#101f63!important;font-size:clamp(30px,7.2vw,42px)!important;font-weight:760!important;line-height:1.13!important;letter-spacing:-.045em!important;text-align:center!important}
+#v-chat .chips{display:none!important}
+#v-chat .barwrap{position:relative;z-index:5;gap:7px!important;padding:0 18px calc(10px + env(safe-area-inset-bottom,0px))!important;background:transparent!important}
+#v-chat .barwrap .bar{width:100%;max-width:760px;margin:0 auto;gap:0!important}
+#v-chat .barwrap .field{display:flex!important;flex-direction:column!important;align-items:stretch!important;min-height:112px!important;padding:9px 10px!important;gap:3px!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:27px!important;background:rgba(255,255,255,.78)!important;box-shadow:0 13px 36px rgba(43,70,139,.14),inset 0 1px 0 #fff!important;backdrop-filter:blur(23px) saturate(155%);-webkit-backdrop-filter:blur(23px) saturate(155%)}
+#v-chat .px-model-strip{order:1;display:flex;align-items:center;gap:8px;min-height:36px;padding:0 2px 5px;border-bottom:1px solid rgba(30,54,103,.1);overflow:hidden}
+#v-chat #pxModelWrap{position:relative;display:flex;align-items:center;flex:none}
+#v-chat #pxModelButton{display:flex;align-items:center;gap:7px;min-height:33px;padding:0 9px;border:0;border-radius:99px;background:rgba(222,231,251,.8);color:#142653;font-size:12.5px;font-weight:700;white-space:nowrap}
+#v-chat #pxModelButton svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+#v-chat .px-coming-soon{flex:none;color:#68799e;font-size:10.5px;white-space:nowrap;opacity:.58}
+#v-chat #pxModelMenu{position:absolute;left:0;bottom:calc(100% + 10px);z-index:60;width:min(260px,72vw);padding:8px;border:1px solid #dce4f5;border-radius:17px;background:rgba(255,255,255,.97);box-shadow:0 12px 34px rgba(18,39,82,.16);backdrop-filter:blur(18px)}
+#v-chat #pxModelMenu[hidden]{display:none!important}
+#v-chat .px-model-option{display:flex;align-items:center;justify-content:space-between;width:100%;padding:11px 10px;border:0;border-radius:10px;background:transparent;color:#172b59;text-align:left;font-size:13px}
+#v-chat .px-model-option.active{font-weight:700;background:#edf2ff}
+#v-chat .px-model-option.soon{opacity:.48;filter:blur(.4px);cursor:not-allowed}
+#v-chat .px-composer-bottom{order:2;display:flex;align-items:center;gap:8px;width:100%;min-height:43px}
+#v-chat .px-composer-bottom #in{order:2!important;flex:1 1 auto!important;width:0!important;min-width:0!important;min-height:43px!important;max-height:130px!important;margin:0!important;padding:7px 4px!important;border:0!important;outline:0!important;background:transparent!important;color:#142653!important;font-size:16px!important;resize:none!important}
+#v-chat #in::placeholder{color:#7889b0!important;opacity:1}
+#v-chat .px-composer-bottom label[aria-label="Attach an image or document"]{order:1!important;display:grid!important;place-items:center!important;width:39px!important;height:39px!important;min-width:39px!important;min-height:39px!important;border-radius:50%!important;background:rgba(225,233,251,.9)!important;color:#142b59!important;font-size:25px!important;font-weight:400!important;flex:none!important;cursor:pointer}
+#v-chat #mic,#v-chat #send{order:3!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;flex:0 0 40px!important;margin:0!important;border:0!important;border-radius:50%!important;box-shadow:0 5px 14px rgba(18,42,91,.16)!important}
+#v-chat #mic{background:rgba(225,233,251,.94)!important;color:#142b59!important}
+#v-chat #mic svg{stroke:#142b59!important}
+#v-chat #send{background:linear-gradient(145deg,#294c91,#102653)!important;color:#fff!important}
+#v-chat #send svg{stroke:#fff!important}
+#v-chat #mic[hidden],#v-chat #send[hidden]{display:none!important}
+#v-chat #talk{display:none!important}
+#v-chat .px-voice-hint{padding:3px 8px 0!important;text-align:center;color:#65789e!important;font-size:11.5px!important;line-height:1.35!important}
+#v-chat .disclaimer{font-size:11px!important;padding:0 12px 1px!important;color:#7382a0!important}
+#v-chat .plugshortcut{display:none!important}
+:root[data-theme="dark"] #v-chat{background:#0d1b38!important}
+:root[data-theme="dark"] #v-chat .chatbody{background:linear-gradient(145deg,#101f40,#182b55)!important}
+:root[data-theme="dark"] #v-chat #hello{color:#f1f5ff!important}
+:root[data-theme="dark"] #v-chat .barwrap .field{background:rgba(22,39,73,.88)!important;border-color:rgba(160,185,235,.28)!important}
+:root[data-theme="dark"] #v-chat #in{color:#f4f7fc!important}
+:root[data-theme="dark"] #v-chat #in::placeholder,:root[data-theme="dark"] #v-chat .px-voice-hint{color:#b2c1d8!important}
+@media(max-height:700px){#v-chat .chatbody{padding-top:145px!important}#v-chat #hello{margin-top:205px!important}}
+@media(prefers-reduced-transparency:reduce){#v-chat .barwrap .field{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff!important}}
+
 </style>
 <link rel="stylesheet" href="/spotlight-workspace.css?v=1">
 <link rel="stylesheet" href="/business-agent-layout.css?v=4">
@@ -1468,7 +1512,7 @@ main{min-height:0;height:100%;overflow:hidden}
 <div class="barwrap"><div class="bar"><div class="field">
 <div class="attach" id="attach" hidden><div class="th" id="attachTh"></div><span class="nm" id="attachNm"></span><button class="x" id="attachX" type="button" aria-label="Remove attachment">×</button></div>
 <label class="ic" style="display:grid;place-items:center" aria-label="Attach an image or document">+<input id="file" type="file" accept="image/*,.pdf,.txt,.md,.csv,.tsv,.json,.xls,.xlsx,.docx" multiple hidden></label>
-<textarea id="in" rows="1" placeholder="Ask anything…" aria-label="Message" aria-multiline="true"></textarea>
+<textarea id="in" rows="1" placeholder="Type a message…" aria-label="Message" aria-multiline="true"></textarea>
 <button class="ic" id="mic" aria-label="Record a voice message"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg><span class="wv" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
 <button type="button" class="ic send" id="send" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 </div><button class="talk" id="talk">Talk live</button><button class="talk sec" id="muteBtn" hidden>Mute</button><button class="talk sec" id="stopSpeak">Stop reply</button></div>
@@ -7172,16 +7216,18 @@ var barwrap=document.querySelector('#v-chat .barwrap');if(barwrap&&!document.get
  function init(){
   var field=document.querySelector('#v-chat .field'),input=document.getElementById('in'),mic=document.getElementById('mic'),send=document.getElementById('send'),fileLabel=document.querySelector('#v-chat label[aria-label="Attach an image or document"]'),talk=document.getElementById('talk');
   if(!field||!input||!mic||!send||field.dataset.pxModelComposer)return;field.dataset.pxModelComposer='1';
-  var bottom=document.createElement('div');bottom.className='px-composer-bottom';
+  var strip=document.createElement('div');strip.className='px-model-strip';
   var modelWrap=document.createElement('div');modelWrap.id='pxModelWrap';
   var model=document.createElement('button');model.type='button';model.id='pxModelButton';model.setAttribute('aria-haspopup','true');model.setAttribute('aria-expanded','false');model.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.3L20 10.5l-5.8 2.2L12 18l-2.2-5.3L4 10.5l5.8-2.2L12 3z"/></svg><span>Pelex Models</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
   var menu=document.createElement('div');menu.id='pxModelMenu';menu.hidden=true;menu.innerHTML='<button type="button" class="px-model-option active" aria-current="true">Pelex Models <small>Active</small></button><button type="button" class="px-model-option soon" disabled>Claude models <small>Coming Soon</small></button><button type="button" class="px-model-option soon" disabled>ChatGPT models <small>Coming Soon</small></button><button type="button" class="px-model-option soon" disabled>More models <small>Coming Soon</small></button>';
-  modelWrap.append(model,menu);
+  modelWrap.append(model,menu);strip.appendChild(modelWrap);
+  ['Claude · Coming Soon','ChatGPT · Coming Soon','More models · Coming Soon'].forEach(function(label){var item=document.createElement('span');item.className='px-coming-soon';item.textContent=label;strip.appendChild(item)});
+  var bottom=document.createElement('div');bottom.className='px-composer-bottom';
   if(fileLabel)bottom.appendChild(fileLabel);
-  bottom.appendChild(modelWrap);bottom.appendChild(mic);bottom.appendChild(send);
-  field.appendChild(bottom);
-  var hint=document.createElement('div');hint.className='px-voice-hint';hint.textContent='Type and tap ↑ to send · Tap the mic to record · Hold the mic for a live voice conversation';
-  var barwrap=document.querySelector('#v-chat .barwrap');if(barwrap){barwrap.appendChild(hint)}
+  bottom.appendChild(input);bottom.appendChild(mic);bottom.appendChild(send);
+  field.appendChild(strip);field.appendChild(bottom);
+  var hint=document.createElement('div');hint.className='px-voice-hint';hint.textContent='Tap the mic to record · Hold the mic for a live voice conversation · Tap ↑ to send';
+  var barwrap=document.querySelector('#v-chat .barwrap');if(barwrap&&!barwrap.querySelector('.px-voice-hint'))barwrap.appendChild(hint);
   function sync(){var has=!!input.value.trim();send.hidden=!has;mic.hidden=has;}
   input.addEventListener('input',sync);sync();
   model.addEventListener('click',function(){menu.hidden=!menu.hidden;model.setAttribute('aria-expanded',String(!menu.hidden))});
@@ -7190,10 +7236,6 @@ var barwrap=document.querySelector('#v-chat .barwrap');if(barwrap&&!document.get
   mic.addEventListener('pointerdown',function(){long=false;longTimer=setTimeout(function(){long=true;if(talk)talk.click()},620)});
   ['pointerup','pointercancel','pointerleave'].forEach(function(n){mic.addEventListener(n,function(){if(longTimer){clearTimeout(longTimer);longTimer=null}})});
   mic.addEventListener('click',function(e){if(long){e.preventDefault();e.stopImmediatePropagation();long=false}},true);
-  var sendLong=false,sendTimer=null;
-  send.addEventListener('pointerdown',function(){sendLong=false;sendTimer=setTimeout(function(){sendLong=true;if(talk)talk.click()},620)});
-  ['pointerup','pointercancel','pointerleave'].forEach(function(n){send.addEventListener(n,function(){if(sendTimer){clearTimeout(sendTimer);sendTimer=null}})});
-  send.addEventListener('click',function(e){if(sendLong){e.preventDefault();e.stopImmediatePropagation();sendLong=false}},true);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
