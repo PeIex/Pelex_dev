@@ -35,6 +35,7 @@
 
   /* Hide the old duplicate controls while preserving their handlers and upload input. */
   if(field){
+   field.style.display='none';
    var label=field.querySelector('label[aria-label="Attach an image or document"]');
    if(label)label.style.display='none';
    if(mic)mic.style.display='none';
