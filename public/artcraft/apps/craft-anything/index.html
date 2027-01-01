@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Craft Anything</title>
   
 <script type="module">
-import init, * as bindings from './craft-anything-web-e374ff1db17de5f2.js';
-const wasm = await init({ module_or_path: './craft-anything-web-e374ff1db17de5f2_bg.wasm' });
+import init, * as bindings from './craft-anything-web-2519c92a87ffa6e6.js';
+const wasm = await init({ module_or_path: './craft-anything-web-2519c92a87ffa6e6_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -16,15 +16,19 @@ window.wasmBindings = bindings;
 dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
 </script>
+  
   <style>
     html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0e0e0f; }
     #craft_anything_canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     #craft_anything_loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: #a9a9b2; font: 14px system-ui, sans-serif; pointer-events: none; }
+    #craft_anything_status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap; }
   </style>
-<link rel="modulepreload" href="./craft-anything-web-e374ff1db17de5f2.js" crossorigin="anonymous" integrity="sha384-6zOE1q5hGVPAOitt0J3sWiWw9k9sOSNRA3B2gEeoFvKoBkS2Be70w9Nyqfiy4Hhs"><link rel="preload" href="./craft-anything-web-e374ff1db17de5f2_bg.wasm" crossorigin="anonymous" integrity="sha384-9+V+KRiwyt7x/i07lCww0FJX4Rxv14rusrRTfZ7peIqzZiHA7bAYBzGsp4ZYS81T" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./craft-anything-web-2519c92a87ffa6e6.js" crossorigin="anonymous" integrity="sha384-NT5lhPmBr9s8pDBjVIZ7aUPGC2dq6oplHIwMkAV5aDIGnuSi7kNr9b6wobYe2YKw"><link rel="modulepreload" href="./snippets/eframe-d31a8450ea12dfc1/inline0.js" crossorigin="anonymous" integrity="sha384-uPZQ72BwgZ4v7Km6+UIFbkDDlt7ShGEsAVEHVN/+wZSGFhItJZB83iKMFQXauTSs"><link rel="preload" href="./craft-anything-web-2519c92a87ffa6e6_bg.wasm" crossorigin="anonymous" integrity="sha384-SFNTQkztLytCWuE2Chky9KtN94f5uoU8oVp/hvKS8HMMHcYTzqmZO1HKPI7YT91u" as="fetch" type="application/wasm"></head>
 <body>
-  <canvas id="craft_anything_canvas"></canvas>
+  <canvas id="craft_anything_canvas" aria-label="Craft Anything file viewer"></canvas>
+  <div id="craft_anything_status" role="status"></div>
   <div id="craft_anything_loading">Loading Craft Anything&hellip;</div>
 </body>
 </html>

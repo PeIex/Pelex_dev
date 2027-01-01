@@ -6,8 +6,8 @@
   <title>DesignCraft</title>
   
 <script type="module">
-import init, * as bindings from './designcraft-web-16f39a7afb39f996.js';
-const wasm = await init({ module_or_path: './designcraft-web-16f39a7afb39f996_bg.wasm' });
+import init, * as bindings from './designcraft-web-a57787b9ea97cb4c.js';
+const wasm = await init({ module_or_path: './designcraft-web-a57787b9ea97cb4c_bg.wasm' });
 
 
 window.wasmBindings = bindings;
@@ -22,7 +22,7 @@ dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
     #designcraft_loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
       color: #b8b8b8; font: 14px system-ui, sans-serif; pointer-events: none; }
   </style>
-<link rel="modulepreload" href="./designcraft-web-16f39a7afb39f996.js" crossorigin="anonymous" integrity="sha384-0FSSnMXB3uWqLUQKALxbpThEkZnBh+L7VIUWCKGaUKTknv3h0CCMChy7dV+dahOj"><link rel="modulepreload" href="./snippets/eframe-d31a8450ea12dfc1/inline0.js" crossorigin="anonymous" integrity="sha384-uPZQ72BwgZ4v7Km6+UIFbkDDlt7ShGEsAVEHVN/+wZSGFhItJZB83iKMFQXauTSs"><link rel="preload" href="./designcraft-web-16f39a7afb39f996_bg.wasm" crossorigin="anonymous" integrity="sha384-DwpPqENy780vUIIMIYVZWnvCJHwHO44EWwK86N2EnwRWfxPQuWFyv5kXthLi5oUZ" as="fetch" type="application/wasm"></head>
+<link rel="modulepreload" href="./designcraft-web-a57787b9ea97cb4c.js" crossorigin="anonymous" integrity="sha384-CVtK9IBDswYxl4A7mqEpRRe6MSn9tQ5bDggO/yp2xqk+DSLFvdsh0C5Qh/gCAvKt"><link rel="modulepreload" href="./snippets/eframe-d31a8450ea12dfc1/inline0.js" crossorigin="anonymous" integrity="sha384-uPZQ72BwgZ4v7Km6+UIFbkDDlt7ShGEsAVEHVN/+wZSGFhItJZB83iKMFQXauTSs"><link rel="preload" href="./designcraft-web-a57787b9ea97cb4c_bg.wasm" crossorigin="anonymous" integrity="sha384-MX5JgMldiW8q1KSixpDD1Z4Db2N6AKKcSUJke8KMPNxPFkxqeq/lTaxfgNqz+eIn" as="fetch" type="application/wasm"></head>
 <body>
   <canvas id="designcraft_canvas"></canvas>
   <div id="designcraft_loading">Loading DesignCraft&hellip;</div>

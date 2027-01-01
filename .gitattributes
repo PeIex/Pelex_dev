@@ -17,3 +17,9 @@ public/artcraft/apps/designcraft/designcraft-web-16f39a7afb39f996_bg.wasm filter
 public/artcraft/apps/pdfcraft/pdfcraft-web-cd80501f4d444001_bg.wasm filter=lfs diff=lfs merge=lfs -text
 public/artcraft/apps/vectorcraft/vectorcraft-web-4fcc8b2396f911d4_bg.wasm filter=lfs diff=lfs merge=lfs -text
 public/artcraft/apps/wordcraft/wordcraft-web-cbf2749e5f9ce197_bg.wasm filter=lfs diff=lfs merge=lfs -text
+public/artcraft/apps/designcraft/designcraft-web-a57787b9ea97cb4c_bg.wasm filter=lfs diff=lfs merge=lfs -text
+public/artcraft/apps/pdfcraft/pdfcraft-web-4f567adfec4b02d7_bg.wasm filter=lfs diff=lfs merge=lfs -text
+public/artcraft/apps/deckcraft/deckcraft-web-198cfe667568c801_bg.wasm filter=lfs diff=lfs merge=lfs -text
+public/artcraft/apps/lightcraft/lightcraft_web_bg.wasm filter=lfs diff=lfs merge=lfs -text
+public/artcraft/apps/wordcraft/wordcraft-web-31334cfd0ac1d6f9_bg.wasm filter=lfs diff=lfs merge=lfs -text
+public/artcraft/apps/vectorcraft/vectorcraft-web-f7e54b34a5fef7fa_bg.wasm filter=lfs diff=lfs merge=lfs -text
